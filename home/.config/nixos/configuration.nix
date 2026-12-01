@@ -14,6 +14,16 @@ in
         config.allowUnfree = true;
       };
     })
+    (final: prev: {
+      # fcitx5-gtk 5.1.7 修复 GTK4 输入窗口在 GTK 4.24 下崩溃的问题
+      fcitx5-gtk = prev.fcitx5-gtk.overrideAttrs (old: {
+        version = "5.1.7";
+        src = builtins.fetchGit {
+          url = "https://github.com/fcitx/fcitx5-gtk.git";
+          ref = "refs/tags/5.1.7";
+        };
+      });
+    })
   ];
 
   imports = [

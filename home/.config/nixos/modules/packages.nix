@@ -7,6 +7,12 @@
     serviceMode = true;
   };
 
+  # 上游 unit 的 ProtectSystem=strict 导致 service 无法写状态目录
+  systemd.services.clash-verge.serviceConfig = {
+    StateDirectory = "clash-verge-service";
+    ReadWritePaths = [ "/var/lib/clash-verge-service" ];
+  };
+
   fonts.packages = with pkgs.unstable; [
     font-awesome
     inter
@@ -32,6 +38,7 @@
       gitui
       go
       google-chrome
+      gsettings-desktop-schemas
       jq
       llvm
       luarocks

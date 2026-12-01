@@ -62,6 +62,7 @@
     ])
     ++ (with pkgs.unstable; [
       bottom
+      bun
       carapace
       delta
       direnv
@@ -86,6 +87,7 @@
       prettier
       protobuf
       ripgrep
+      rtk
       starship
       tealdeer
       tree-sitter

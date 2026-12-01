@@ -40,6 +40,15 @@ in
     libraries = with pkgs; [
       stdenv.cc.cc.lib
       zlib
+      wayland
+      gtk3
+      webkitgtk_4_1
+      libsoup_3
+      glib
+      glib-networking
+      gdk-pixbuf
+      fontconfig
+      libx11
     ];
   };
 

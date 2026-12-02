@@ -10,5 +10,6 @@ compinit -Cd "${XDG_CACHE_HOME}/zsh/zcompdump"
 (($+commands[direnv])) && eval "$(direnv hook zsh)"
 (($+commands[fzf])) && source <(fzf --zsh)
 (($+commands[guisu])) && eval "$(guisu completion zsh)"
+(($+commands[kubectl])) && source <(kubectl completion zsh)
 (($+commands[mise])) && eval "$(mise activate zsh)"
 (($+commands[zoxide])) && eval "$(zoxide init zsh --cmd j)"

@@ -57,6 +57,7 @@
       vim
       vivid
       wget
+      wl-clipboard
       yaegi
       zsh
     ])
@@ -64,10 +65,12 @@
       bottom
       bun
       carapace
+      cloud-hypervisor
       delta
       direnv
       fastfetch
       fd
+      firecracker
       fzf
       gh
       glab

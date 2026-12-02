@@ -28,17 +28,19 @@ in
 
   imports = [
     /etc/nixos/hardware-configuration.nix
+    "${unstableNixpkgs}/nixos/modules/programs/wayland/noctalia.nix"
     ./modules/boot.nix
-    ./modules/networking.nix
-    ./modules/locale.nix
-    ./modules/ime.nix
-    ./modules/users.nix
-    ./modules/packages.nix
     ./modules/desktop.nix
-    ./modules/shell.nix
+    ./modules/ime.nix
+    ./modules/k3s.nix
+    ./modules/locale.nix
+    ./modules/networking.nix
     ./modules/nix.nix
     ./modules/openlogi.nix
+    ./modules/packages.nix
     ./modules/services.nix
+    ./modules/shell.nix
+    ./modules/users.nix
   ];
 
   system.stateVersion = nixosVersions.stateVersion;

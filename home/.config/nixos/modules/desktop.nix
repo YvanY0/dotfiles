@@ -63,9 +63,10 @@ in
         lib.mkDefault true
       );
 
-      programs.dms-shell.enable = true;
-
-      systemd.user.services.noctalia.enable = false;
+      programs.noctalia = {
+        enable = true;
+        package = pkgs.unstable.noctalia;
+      };
     }
 
     (lib.mkIf cfg.enable {

@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.services.displayManager.noctalia-greeter;
@@ -93,7 +98,8 @@ in
           group = greeterGroup;
           mode = "0750";
         };
-      } // lib.optionalAttrs (cfg.settings != { }) {
+      }
+      // lib.optionalAttrs (cfg.settings != { }) {
         "/var/lib/noctalia-greeter/greeter.toml"."L+" = {
           argument = "${tomlFormat.generate "greeter.toml" cfg.settings}";
           user = greeterUser;
@@ -101,10 +107,12 @@ in
         };
       };
 
-      services.displayManager.noctalia-greeter.settings.cursor = lib.mkIf (cfg.cursorTheme.package != null) {
-        theme = lib.mkDefault cfg.cursorTheme.name;
-        path = lib.mkDefault "${cfg.cursorTheme.package}/share/icons";
-      };
+      services.displayManager.noctalia-greeter.settings.cursor =
+        lib.mkIf (cfg.cursorTheme.package != null)
+          {
+            theme = lib.mkDefault cfg.cursorTheme.name;
+            path = lib.mkDefault "${cfg.cursorTheme.package}/share/icons";
+          };
     })
   ];
 }

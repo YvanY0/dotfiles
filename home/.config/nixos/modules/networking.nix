@@ -12,6 +12,9 @@
   networking.networkmanager.enable = true;
 
   services.resolved.enable = true;
-  networking.nameservers = [ "223.5.5.5" "119.29.29.29" ];
+  networking.nameservers = [
+    "223.5.5.5"
+    "119.29.29.29"
+  ];
   networking.networkmanager.dns = lib.mkForce "none";
 }

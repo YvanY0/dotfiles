@@ -52,6 +52,5 @@ in
     ];
   };
 
-  programs.bash.shellAliases.nixos-rebuild =
-    "nixos-rebuild -f ${toString ../system.nix}";
+  programs.bash.shellAliases.nixos-rebuild = "nixos-rebuild -f ${toString ../system.nix}";
 }

@@ -88,7 +88,6 @@ enabled = true
 schema_version = 2
 widget_order = [
   "lockscreen-login-box@DP-2",
-  "lockscreen-widget-0000000000000001",
   "lockscreen-widget-0000000000000002",
 ]
 
@@ -126,27 +125,21 @@ show_session_buttons = true
 show_unlock_hint = true
 show_weather = true
 
-[lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-box_height = 144.0
-box_width = 288.0
-cx = 720.0
-cy = 468.0
-output = "DP-2"
-placement_height = 1080.0
-placement_width = 1920.0
-rotation = 0.0
-type = "weather"
-
 [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
-box_height = 144.0
-box_width = 288.0
-cx = 1200.0
+box_height = 220.0
+box_width = 720.0
+cx = 960.0
 cy = 468.0
 output = "DP-2"
 placement_height = 1080.0
 placement_width = 1920.0
 rotation = 0.0
 type = "clock"
+
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+background = false
+center_text = true
+shadow = false
 
 [notification]
 colorize_icons = true

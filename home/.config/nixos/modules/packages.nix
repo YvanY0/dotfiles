@@ -29,10 +29,11 @@
       cabal-install
       btop
       curl
-      dfu-util
+      dig
       duf
       eza
       gcc
+      ghc
       gitFull
       git-lfs
       gitui

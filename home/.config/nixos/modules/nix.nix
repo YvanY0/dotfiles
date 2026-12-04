@@ -39,6 +39,7 @@ in
     enable = true;
     libraries = with pkgs; [
       stdenv.cc.cc.lib
+      libxcrypt
       zlib
       wayland
       gtk3

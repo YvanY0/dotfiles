@@ -28,6 +28,7 @@ in
 
   imports = [
     /etc/nixos/hardware-configuration.nix
+    "${unstableNixpkgs}/nixos/modules/programs/openlogi.nix"
     "${unstableNixpkgs}/nixos/modules/programs/wayland/noctalia.nix"
     ./modules/boot.nix
     ./modules/desktop.nix

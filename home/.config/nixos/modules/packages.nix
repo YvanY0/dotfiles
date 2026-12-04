@@ -16,7 +16,8 @@
   fonts.packages = with pkgs.unstable; [
     font-awesome
     inter
-    maple-mono.NF
+    maple-mono.NF-CN
+    monaspace
     nerd-fonts.im-writing
     nerd-fonts.symbols-only
     sarasa-gothic
@@ -27,7 +28,6 @@
       age
       bat
       cabal-install
-      btop
       curl
       dig
       duf
@@ -41,6 +41,7 @@
       google-chrome
       gsettings-desktop-schemas
       jq
+      kubernetes-helm
       llvm
       luarocks
       navi
@@ -79,12 +80,15 @@
       gum
       ghostty
       gui-for-singbox
+      herdr
       hyperfine
       just
+      k9s
       kitty
       lazygit
       mise
       neovim
+      nix-tree
       nushell
       pi-coding-agent
       prek
@@ -94,6 +98,7 @@
       rtk
       starship
       tealdeer
+      tokei
       tree-sitter
       typst
       uv

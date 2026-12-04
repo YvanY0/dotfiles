@@ -7,6 +7,7 @@ auto_hide_reserve_space = false
 layer = "overlay"
 reserve_space = false
 background_opacity = 0.75
+start = ["workspaces", "active_window"]
 center = ["clock", "media", "weather"]
 concave_edge_corners = false
 contact_shadow = false
@@ -23,10 +24,11 @@ end = [
   "control-center",
   "session",
 ]
-font_family = "iMWritingMono Nerd Font Mono"
+font_family = "Sarasa UI SC"
 font_weight = 400
 margin_ends = 0
 radius = 0
+thickness = 48
 
 [bluetooth]
 connect_when_enabled = true
@@ -68,6 +70,8 @@ visible = true
 
 [dock]
 background_opacity = 0.88999998010694981
+concave_edge_corners = false
+radius = 16
 colorize_icons = true
 launcher_position = "start"
 show_dots = true
@@ -82,13 +86,16 @@ address = "Beijing"
 
 [lockscreen]
 fingerprint = false
+transition_duration = 1000
 
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
 widget_order = [
-  "lockscreen-login-box@DP-2",
-  "lockscreen-widget-0000000000000002",
+  "lockscreen-login-box@DP-1",
+  "lockscreen-clock",
+  "lockscreen-media",
+  "lockscreen-audio",
 ]
 
 [lockscreen_widgets.grid]
@@ -96,59 +103,97 @@ cell_size = 24
 major_interval = 4
 visible = true
 
-[lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
 box_height = 196.0
-box_width = 810.0
-cx = 981.0
+box_width = 480.0
+cx = 960.0
 cy = 922.0
-output = "DP-2"
+output = "DP-1"
 placement_height = 1080.0
 placement_width = 1920.0
 rotation = 0.0
 type = "login_box"
 
-[lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
 background_color = "surface_container"
-background_opacity = 0.88
-background_radius = 12.0
-center_password_text = false
-input_opacity = 1.0
-input_radius = 6.0
+background_opacity = 0.55
+background_radius = 16.0
+center_password_text = true
+input_opacity = 0.55
+input_radius = 32.0
 layout = "regular"
 show_caps_lock = true
 show_keyboard_layout = true
-show_login_button = true
-show_media = true
-show_media_controls = true
-show_password_reveal = true
+show_login_button = false
+show_media = false
+show_media_controls = false
+show_password_reveal = false
 show_session_buttons = true
-show_unlock_hint = true
+show_unlock_hint = false
 show_weather = true
 
-[lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+[lockscreen_widgets.widget.lockscreen-clock]
 box_height = 220.0
 box_width = 720.0
 cx = 960.0
 cy = 468.0
-output = "DP-2"
+output = "DP-1"
 placement_height = 1080.0
 placement_width = 1920.0
 rotation = 0.0
 type = "clock"
 
-[lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+[lockscreen_widgets.widget.lockscreen-clock.settings]
 background = false
 center_text = true
+font_family = "Monaspace Xenon"
 shadow = false
+
+[lockscreen_widgets.widget.lockscreen-media]
+box_height = 100.0
+box_width = 560.0
+cx = 960.0
+cy = 665.0
+output = "DP-1"
+placement_height = 1080.0
+placement_width = 1920.0
+type = "media_player"
+
+[lockscreen_widgets.widget.lockscreen-media.settings]
+background = false
+font_family = "Sarasa UI SC"
+hide_when_no_media = true
+shadow = false
+
+[lockscreen_widgets.widget.lockscreen-audio]
+box_height = 72.0
+box_width = 560.0
+cx = 960.0
+cy = 770.0
+output = "DP-1"
+placement_height = 1080.0
+placement_width = 1920.0
+type = "audio_visualizer"
+
+[lockscreen_widgets.widget.lockscreen-audio.settings]
+background = false
+color_1 = "primary"
+color_2 = "secondary"
+show_when_idle = false
 
 [notification]
 colorize_icons = true
+
+[osd]
+background_opacity = 0.9
+border = false
 
 [plugins]
 enabled = ["noctalia/bitwarden"]
 
 [shell]
 app_icon_color = "primary"
+corner_radius_scale = 2.0
 button_borders = false
 card_borders = false
 font_family = "Sarasa UI SC"
@@ -169,6 +214,28 @@ colorize_icons = true
 open_near_click_control_center = true
 transparency_mode = "soft"
 wallpaper_show_names = false
+
+[shell.session]
+show_shortcuts = false
+
+[[shell.session.actions]]
+action = "lock"
+
+[[shell.session.actions]]
+action = "logout"
+variant = "outline"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+variant = "secondary"
+
+[[shell.session.actions]]
+action = "reboot"
+variant = "primary"
+
+[[shell.session.actions]]
+action = "shutdown"
+variant = "destructive"
 
 [shell.shadow]
 alpha = 0

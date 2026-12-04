@@ -1,0 +1,9 @@
+onboarding = false
+
+[keys]
+split_vertical = "prefix+|"
+split_horizontal = "prefix+minus"
+
+[theme]
+name = "nord"
+auto_switch = false

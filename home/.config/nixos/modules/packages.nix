@@ -13,7 +13,7 @@
     ReadWritePaths = [ "/var/lib/clash-verge-service" ];
   };
 
-  fonts.packages = with pkgs.unstable; [
+  fonts.packages = with pkgs; [
     font-awesome
     inter
     maple-mono.NF-CN
@@ -27,84 +27,84 @@
     (with pkgs; [
       age
       bat
+      bottom
+      bun
       cabal-install
+      carapace
       curl
+      delta
       dig
+      direnv
       duf
       eza
+      fastfetch
+      fd
+      fzf
       gcc
+      gh
       ghc
       gitFull
       git-lfs
       gitui
+      glab
+      glow
       go
       google-chrome
       gsettings-desktop-schemas
+      gum
+      herdr
+      hyperfine
       jq
+      just
       kubernetes-helm
+      lazygit
       llvm
       luarocks
       navi
+      neovim
+      nix-tree
       nodejs
+      nushell
       openssl
       pinentry-curses
       pkg-config
       podman-compose
       poppler
-      rbw
-      rustup
-      sheldon
-      sing-box
-      sshpass
-      vim
-      vivid
-      wget
-      wl-clipboard
-      yaegi
-      zsh
-    ])
-    ++ (with pkgs.unstable; [
-      bottom
-      bun
-      carapace
-      cloud-hypervisor
-      delta
-      direnv
-      fastfetch
-      fd
-      firecracker
-      fzf
-      gh
-      glab
-      glow
-      gum
-      ghostty
-      gui-for-singbox
-      herdr
-      hyperfine
-      just
-      k9s
-      kitty
-      lazygit
-      mise
-      neovim
-      nix-tree
-      nushell
-      pi-coding-agent
       prek
       prettier
       protobuf
+      rbw
       ripgrep
       rtk
+      rustup
+      sheldon
+      sshpass
       starship
       tealdeer
       tokei
       tree-sitter
       typst
       uv
+      vim
+      vivid
+      wget
+      wl-clipboard
+      yaegi
       yazi
       yq-go
       zoxide
+      zsh
+    ])
+    ++ (with pkgs.unstable; [
+      cloud-hypervisor
+      firecracker
+      ghostty
+      gui-for-singbox
+      k9s
+      kitty
+      mise
+      pi-coding-agent
+      sing-box
     ]);
 
   environment.extraOutputsToInstall = [ "dev" ];

@@ -7,5 +7,11 @@ window-padding-color = extend
 window-inherit-working-directory = true
 window-inherit-font-size = true
 window-decoration = {{ "auto" if system.os == "darwin" else "none" }}
+{% if system.os == "darwin" %}
 window-theme = auto
+{% else %}
+window-theme = ghostty
+gtk-toolbar-style = flat
+gtk-wide-tabs = false
+{% endif %}
 window-new-tab-position = current

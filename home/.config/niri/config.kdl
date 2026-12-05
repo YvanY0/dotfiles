@@ -1,9 +1,9 @@
+prefer-no-csd
 
 input {
     keyboard {
-        xkb {
-
-        }
+        repeat-delay 200
+        repeat-rate 35
 
         numlock
     }
@@ -18,18 +18,19 @@ input {
 
     trackpoint {
     }
-
 }
 
 /-output "eDP-1" {
-
     mode "1920x1080@120.030"
-
     scale 2
-
     transform "normal"
-
     position x=1280 y=0
+}
+
+spawn-at-startup "noctalia"
+
+hotkey-overlay {
+    skip-at-startup
 }
 
 layout {
@@ -41,83 +42,41 @@ layout {
         proportion 0.33333
         proportion 0.5
         proportion 0.66667
-
     }
 
     default-column-width { proportion 0.5; }
 
     focus-ring {
-
         width 4
-
         active-color "#7fc8ff"
-
         inactive-color "#505050"
-
     }
 
     border {
         off
-
         width 4
         active-color "#ffc87f"
         inactive-color "#505050"
-
         urgent-color "#9b0000"
-
     }
 
     shadow {
-
         softness 30
-
         spread 5
-
         offset x=0 y=5
-
         color "#0007"
     }
-
-    struts {
-    }
-}
-
-spawn-at-startup "noctalia"
-
-hotkey-overlay {
 }
 
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
-animations {
-
-}
-
 window-rule {
-    match app-id=r#"^org\.wezfurlong\.wezterm$"#
-    default-column-width {}
-}
-
-window-rule {
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"^google-chrome$"#
+    title="^Picture-in-Picture$"
     open-floating true
 }
 
-/-window-rule {
-    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
-    match app-id=r#"^org\.gnome\.World\.Secrets$"#
-
-    block-out-from "screen-capture"
-
-}
-
-/-window-rule {
-    geometry-corner-radius 12
-    clip-to-geometry true
-}
-
 binds {
-
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Super+Space hotkey-overlay-title="Application launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
@@ -135,13 +94,17 @@ binds {
     XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
 
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
 
     Super+Ctrl+O repeat=false { toggle-overview; }
     Super+Ctrl+F { fullscreen-window; }
+
     Super+Shift+3 { screenshot-screen; }
     Super+Shift+4 { screenshot; }
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
 
     Super+Ctrl+Left  { focus-column-left; }
     Super+Ctrl+Down  { focus-window-down; }
@@ -167,10 +130,10 @@ binds {
     Mod+Shift+K     { focus-monitor-up; }
     Mod+Shift+L     { focus-monitor-right; }
 
-    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
-    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
-    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
-    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L { move-column-to-monitor-right; }
 
     Mod+Page_Down      { focus-workspace-down; }
     Mod+Page_Up        { focus-workspace-up; }
@@ -233,13 +196,7 @@ binds {
     Mod+Ctrl+R { reset-window-height; }
 
     Mod+Ctrl+M { maximize-window-to-edges; }
-
     Mod+Ctrl+C { center-visible-columns; }
-
-
-    Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
 
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 

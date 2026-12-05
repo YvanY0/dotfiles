@@ -32,6 +32,9 @@
 
   hardware.bluetooth.enable = lib.mkDefault true;
   services.upower.enable = lib.mkDefault true;
+
+  # ddcutil for external monitor brightness control
+  hardware.i2c.enable = lib.mkDefault true;
   services.power-profiles-daemon.enable = lib.mkIf (!config.services.tuned.enable) (
     lib.mkDefault true
   );

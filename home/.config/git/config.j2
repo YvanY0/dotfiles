@@ -21,8 +21,10 @@
   smudge = git-lfs smudge -- %f
   process = git-lfs filter-process
   required = true
+{% if system.distroId == "nixos" %}
 [includeIf "gitdir:**/nix/gitv3/**"]
   path = ~/.config/git/nix-cache.conf
+{% endif %}
 [gpg]
   format = ssh
 [gpg "ssh"]

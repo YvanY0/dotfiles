@@ -1,5 +1,11 @@
 # Platform-specific ignore patterns (relative to rootEntry)
-darwin = [".config/fcitx5/", ".config/nixos/"]
+darwin = [
+  ".config/git/nix-cache.conf",
+  ".config/kitty/",
+  ".config/niri/",
+  ".config/nixos/",
+  ".config/noctalia/",
+]
 
 linux = [
   ".config/homebrew/",

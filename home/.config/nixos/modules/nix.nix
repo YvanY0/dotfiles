@@ -27,12 +27,12 @@ in
 
   nix.registry.nixpkgs.to = {
     type = "tarball";
-    url = "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixos-${nixosVersions.channel}/nixexprs.tar.xz";
+    url = "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixos-${nixosVersions.channel}/nixexprs.tar.zst";
   };
 
   nix.registry.unstable.to = {
     type = "tarball";
-    url = "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixpkgs-unstable/nixexprs.tar.xz";
+    url = "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixpkgs-unstable/nixexprs.tar.zst";
   };
 
   programs.nix-ld = {

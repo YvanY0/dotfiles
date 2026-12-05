@@ -3,7 +3,7 @@
 let
   nixosVersions = import ./versions.nix;
   unstableNixpkgs = builtins.fetchTarball {
-    url = "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixpkgs-unstable/nixexprs.tar.xz";
+    url = "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixpkgs-unstable/nixexprs.tar.zst";
   };
 in
 {

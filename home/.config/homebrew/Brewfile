@@ -163,10 +163,6 @@ cask "ghostty"
 cask "jordanbaird-ice"
 # File archiver
 cask "keka"
-# GPU-based terminal emulator
-cask "kitty"
-# Software for Logitech devices
-cask "logi-options+"
 # Model gateway for AI coding agents
 cask "magpie"
 # Multiplayer code editor

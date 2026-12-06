@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-readonly AGE_KEY_PATH="${HOME}/.config/age/key.txt"
+readonly AGE_KEY_PATH="${HOME}/.config/age/guisu.txt"
 
 if [ -f "${AGE_KEY_PATH}" ] && [ -s "${AGE_KEY_PATH}" ]; then
     gum log --level info --level.foreground "{{ visual.nord.nord14 }}" "Age key already exists"
@@ -14,7 +14,7 @@ gum log --level info --level.foreground "{{ visual.nord.nord14 }}" "Saving age k
 mkdir -p "$(dirname "${AGE_KEY_PATH}")"
 
 cat > "${AGE_KEY_PATH}" <<'EOF'
-{{ bitwardenFields("age-ssh", "privateAge") | trim }}
+{{ bitwardenFields("Age-PQ", "PrivateAge") | trim }}
 EOF
 
 if [ ! -s "${AGE_KEY_PATH}" ]; then

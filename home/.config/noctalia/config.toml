@@ -8,6 +8,7 @@ font_family = "Sarasa UI SC"
 input_borders = false
 lang = "zh-Hans"
 launch_apps_as_systemd_services = true
+polkit_agent = true
 polkit_colorize_icons = true
 popup_borders = false
 screen_time_colorize_icons = true

@@ -35,6 +35,7 @@
       delta
       dig
       direnv
+      dust
       duf
       eza
       fastfetch
@@ -51,6 +52,7 @@
       go
       google-chrome
       gsettings-desktop-schemas
+      gvfs
       gum
       herdr
       hyperfine
@@ -61,6 +63,7 @@
       llvm
       luarocks
       navi
+      nautilus
       neovim
       nix-tree
       nodejs
@@ -80,6 +83,7 @@
       sheldon
       sshpass
       starship
+      sushi
       tealdeer
       tokei
       tree-sitter

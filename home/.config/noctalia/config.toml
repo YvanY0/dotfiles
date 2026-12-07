@@ -56,7 +56,6 @@ colorize_icons = true
 # ── Theme & wallpaper ─────────────────────────────────────────────────────────
 [theme]
 builtin = "Nord"
-community_palette = "Nord Aurora"
 mode = "auto"
 pure_black_dark = false
 shell_mode = "follow"
@@ -74,7 +73,7 @@ directory_light = "/home/yvanyo/Pictures/WallPapers/Light"
 enabled = true
 
 [wallpaper.default]
-path = "/home/yvanyo/Pictures/WallPapers/Light/hunter-x-hunter-light.jpg"
+path = "/home/yvanyo/Pictures/WallPapers/default.jpg"
 
 # ── Bar ───────────────────────────────────────────────────────────────────────
 [bar.default]
@@ -83,8 +82,8 @@ auto_hide_reserve_space = false
 layer = "overlay"
 reserve_space = false
 background_opacity = 0.75
-start = ["workspaces", "active_window"]
-center = ["clock", "media", "weather"]
+start = ["workspaces"]
+center = ["clock", "media", "weather", "davemhammer/k8s-status:status"]
 concave_edge_corners = false
 contact_shadow = false
 shadow = false
@@ -165,6 +164,9 @@ show_dots = true
 smart_auto_hide = true
 
 # ── Control center ────────────────────────────────────────────────────────────
+[control_center]
+show_shortcut_labels = false
+
 [control_center.calendar]
 show_events_card = false
 show_week_numbers = true
@@ -195,7 +197,7 @@ border = false
 # ── Lock screen ───────────────────────────────────────────────────────────────
 [lockscreen]
 fingerprint = false
-grace_period_seconds = 5
+grace_period_seconds = 0
 transition_duration = 1000
 
 [lockscreen_widgets]
@@ -322,7 +324,14 @@ scheduled_day_brightness = 0.99
 
 # ── Misc ──────────────────────────────────────────────────────────────────────
 [plugins]
-enabled = ["noctalia/bitwarden"]
+enabled = ["noctalia/bitwarden", "noctalia/notes", "davemhammer/k8s-status"]
+
+[plugin_settings."davemhammer/k8s-status"]
+kubeconfig = ""
+manager_placement = "attached"
+
+[widget."davemhammer/k8s-status:status"]
+show_counts = false
 
 [hooks]
 started = "noctalia msg wallpaper-random"

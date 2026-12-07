@@ -13,5 +13,8 @@ window-theme = auto
 window-theme = ghostty
 gtk-toolbar-style = flat
 gtk-wide-tabs = false
+{% if system.os == "linux" %}
+background-opacity = 0.85
+{% endif %}
 {% endif %}
 window-new-tab-position = current

@@ -324,7 +324,7 @@ scheduled_day_brightness = 0.99
 
 # ── Misc ──────────────────────────────────────────────────────────────────────
 [plugins]
-enabled = ["noctalia/bitwarden", "noctalia/notes", "davemhammer/k8s-status"]
+enabled = ["noctalia/notes", "davemhammer/k8s-status"]
 
 [plugin_settings."davemhammer/k8s-status"]
 kubeconfig = ""

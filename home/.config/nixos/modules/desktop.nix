@@ -6,6 +6,15 @@
 }:
 
 {
+  programs.dux-files.enable = true;
+  xdg.mime.defaultApplications = {
+    "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
+    "image/*" = "swayimg.desktop";
+    "inode/directory" = "dev.duxlabs.files.desktop";
+    "text/plain" = "featherpad.desktop";
+    "video/*" = "mpv.desktop";
+  };
+
   programs.niri = {
     enable = true;
     package = pkgs.niri;
@@ -29,6 +38,8 @@
     + "XDG_DATA_DIRS=${config.services.displayManager.sessionData.desktops}/share "
     + "${config.services.displayManager.noctalia-greeter.package}/bin/noctalia-greeter-session"
   );
+
+  programs.openlogi.enable = true;
 
   hardware.bluetooth.enable = lib.mkDefault true;
   services.upower.enable = lib.mkDefault true;

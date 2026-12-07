@@ -7,6 +7,8 @@ let
   };
 in
 {
+  xdg.directories.enable = true;
+
   nixpkgs.overlays = [
     (final: prev: {
       unstable = import unstableNixpkgs {
@@ -25,7 +27,6 @@ in
     ./modules/locale.nix
     ./modules/networking.nix
     ./modules/nix.nix
-    ./modules/openlogi.nix
     ./modules/packages.nix
     ./modules/services.nix
     ./modules/shell.nix

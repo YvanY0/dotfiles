@@ -1,7 +1,0 @@
-{ ... }:
-
-{
-  programs.openlogi = {
-    enable = true;
-  };
-}

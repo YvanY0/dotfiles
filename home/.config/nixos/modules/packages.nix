@@ -1,5 +1,9 @@
 { pkgs, lib, ... }:
 
+let
+  guisuSource = builtins.fetchTarball "https://github.com/YvanY0/guisu/archive/refs/heads/main.tar.gz";
+  guisu = (import "${guisuSource}/default.nix" { inherit pkgs; }).guisu;
+in
 {
   programs.clash-verge = {
     enable = true;
@@ -40,6 +44,7 @@
       eza
       fastfetch
       fd
+      featherpad
       fzf
       gcc
       gh
@@ -63,11 +68,11 @@
       llvm
       luarocks
       navi
-      nautilus
       neovim
       nix-tree
       nodejs
       nushell
+      mpv
       openssl
       pinentry-curses
       pkg-config
@@ -83,13 +88,13 @@
       sheldon
       sshpass
       starship
+      swayimg
       sushi
       tealdeer
       tokei
       tree-sitter
       typst
       uv
-      vim
       vivid
       wget
       wl-clipboard
@@ -97,6 +102,7 @@
       yazi
       yq-go
       zoxide
+      zathura
       zsh
     ])
     ++ (with pkgs.unstable; [
@@ -109,7 +115,8 @@
       mise
       pi-coding-agent
       sing-box
-    ]);
+    ])
+    ++ [ guisu ];
 
   environment.extraOutputsToInstall = [ "dev" ];
 

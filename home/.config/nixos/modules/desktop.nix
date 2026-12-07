@@ -7,6 +7,9 @@
 
 {
   programs.dux-files.enable = true;
+
+  services.gvfs.enable = true;
+
   xdg.mime.defaultApplications = {
     "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
     "image/*" = "swayimg.desktop";
@@ -18,7 +21,13 @@
   programs.niri = {
     enable = true;
     package = pkgs.niri;
+    useNautilus = false;
   };
+
+  xdg.portal.extraPortals = lib.mkForce [
+    pkgs.xdg-desktop-portal-gnome
+    pkgs.xdg-desktop-portal-gtk
+  ];
 
   services.displayManager.noctalia-greeter = {
     enable = lib.mkDefault true;
@@ -44,7 +53,6 @@
   hardware.bluetooth.enable = lib.mkDefault true;
   services.upower.enable = lib.mkDefault true;
 
-  # ddcutil for external monitor brightness control
   hardware.i2c.enable = lib.mkDefault true;
   services.power-profiles-daemon.enable = lib.mkIf (!config.services.tuned.enable) (
     lib.mkDefault true

@@ -9,6 +9,11 @@ let
   wowtype = pkgs.callPackage "${src}/nix/package.nix" { };
 in
 {
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+  };
+
   i18n.inputMethod.fcitx5 = {
     addons = [ wowtype ];
     waylandFrontend = true;

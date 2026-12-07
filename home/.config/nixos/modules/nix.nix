@@ -43,8 +43,6 @@ in
       zlib
       wayland
       gtk3
-      webkitgtk_4_1
-      libsoup_3
       glib
       glib-networking
       gdk-pixbuf

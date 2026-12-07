@@ -57,7 +57,6 @@ in
       go
       google-chrome
       gsettings-desktop-schemas
-      gvfs
       gum
       herdr
       hyperfine
@@ -89,7 +88,6 @@ in
       sshpass
       starship
       swayimg
-      sushi
       tealdeer
       tokei
       tree-sitter

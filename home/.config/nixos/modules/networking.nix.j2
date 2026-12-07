@@ -8,7 +8,7 @@
     '';
   };
 
-  networking.hostName = "NixOS-HP-Z2-Mini-G5";
+  networking.hostName = "{{ system.hostname }}";
   networking.networkmanager.enable = true;
 
   services.resolved.enable = true;

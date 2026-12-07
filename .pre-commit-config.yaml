@@ -25,7 +25,7 @@ repos:
       - id: nixfmt
         name: Format Nix files
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.14.1-1
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
         name: Format shell scripts
@@ -41,12 +41,12 @@ repos:
       - id: editorconfig-checker
         name: Check EditorConfig rules
   - repo: https://github.com/betterleaks/betterleaks
-    rev: v2.0.0-rc.9
+    rev: v2.0.0-rc.17
     hooks:
       - id: betterleaks
         name: Detect hardcoded secrets
   - repo: https://github.com/adhtruong/mirrors-typos
-    rev: v1.52.2
+    rev: v1.53.0
     hooks:
       - id: typos
         name: Detect spelling typos

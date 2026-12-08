@@ -2,6 +2,7 @@
 darwin = [
   ".config/git/nix-cache.conf",
   ".config/kitty/",
+  ".config/luciole/",
   ".config/niri/",
   ".config/nixos/",
   ".config/noctalia/",

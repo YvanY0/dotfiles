@@ -5,16 +5,22 @@
   ...
 }:
 
+let
+  lucioleSource = builtins.fetchTarball "https://github.com/noctalia-dev/luciole/archive/refs/heads/cachix.tar.gz";
+  lucioleModule = (import "${lucioleSource}" { }).nixosModule;
+in
 {
-  programs.dux-files.enable = true;
+  imports = [ lucioleModule ];
+
+  programs.luciole.enable = true;
 
   services.gvfs.enable = true;
 
   xdg.mime.defaultApplications = {
     "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
     "image/*" = "swayimg.desktop";
-    "inode/directory" = "dev.duxlabs.files.desktop";
-    "text/plain" = "featherpad.desktop";
+    "inode/directory" = "dev.noctalia.luciole.desktop";
+    "text/plain" = "org.gnome.TextEditor.desktop";
     "video/*" = "mpv.desktop";
   };
 

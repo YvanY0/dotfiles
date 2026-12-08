@@ -63,7 +63,7 @@ source = "builtin"
 wallpaper_scheme = "m3-content"
 
 [theme.templates]
-builtin_ids = ["gtk3", "gtk4", "niri", "qt"]
+builtin_ids = ["gtk3", "gtk4", "qt"]
 
 [wallpaper]
 directory_dark = "/home/yvanyo/Pictures/WallPapers/Dark"
@@ -71,6 +71,7 @@ directory_light = "/home/yvanyo/Pictures/WallPapers/Light"
 
 [wallpaper.automation]
 enabled = true
+interval_seconds = 10800
 
 [wallpaper.default]
 path = "/home/yvanyo/Pictures/WallPapers/default.jpg"

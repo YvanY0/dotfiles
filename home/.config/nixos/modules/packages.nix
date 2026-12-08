@@ -1,12 +1,26 @@
 { pkgs, lib, ... }:
 
 let
-  guisuSource = builtins.fetchTarball "https://github.com/YvanY0/guisu/archive/refs/heads/main.tar.gz";
-  guisu = (import "${guisuSource}/default.nix" { inherit pkgs; }).guisu;
-
   magpieSource = builtins.fetchTarball "https://github.com/yetone/magpie-releases/archive/refs/heads/main.tar.gz";
   magpie = pkgs.callPackage "${magpieSource}/nix/package.nix" {
     sources = builtins.fromJSON (builtins.readFile "${magpieSource}/nix/sources.json");
+  };
+
+  guisu = pkgs.stdenv.mkDerivation {
+    pname = "guisu";
+    version = "latest";
+    src = pkgs.fetchurl {
+      url = "https://github.com/YvanY0/guisu/releases/latest/download/guisu-x86_64-unknown-linux-gnu.tar.xz";
+      sha256 = "sha256-WvCHRHCJfJQlqPLk6ieZIec+WzEvayCb6ZAfM0bUiaQ=";
+    };
+    sourceRoot = "guisu-x86_64-unknown-linux-gnu";
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    buildInputs = [ pkgs.openssl pkgs.zlib pkgs.stdenv.cc.cc.lib ];
+    dontConfigure = true;
+    dontBuild = true;
+    installPhase = ''
+      install -Dm755 guisu $out/bin/guisu
+    '';
   };
 in
 {
@@ -49,7 +63,6 @@ in
       eza
       fastfetch
       fd
-      featherpad
       fzf
       gcc
       gh
@@ -59,6 +72,7 @@ in
       gitui
       glab
       glow
+      gnome-text-editor
       gnumake
       go
       google-chrome
@@ -109,18 +123,18 @@ in
       yq-go
       zoxide
       zathura
+      zed-editor
       zsh
     ])
     ++ (with pkgs.unstable; [
+      clashtui
       cloud-hypervisor
       firecracker
       ghostty
-      gui-for-singbox
       k9s
       kitty
       mise
       pi-coding-agent
-      sing-box
     ])
     ++ [ guisu ];
 

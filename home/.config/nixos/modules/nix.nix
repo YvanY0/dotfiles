@@ -38,16 +38,9 @@ in
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
-      stdenv.cc.cc.lib
       libxcrypt
+      stdenv.cc.cc.lib
       zlib
-      wayland
-      gtk3
-      glib
-      glib-networking
-      gdk-pixbuf
-      fontconfig
-      libx11
     ];
   };
 

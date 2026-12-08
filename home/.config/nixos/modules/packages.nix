@@ -3,6 +3,11 @@
 let
   guisuSource = builtins.fetchTarball "https://github.com/YvanY0/guisu/archive/refs/heads/main.tar.gz";
   guisu = (import "${guisuSource}/default.nix" { inherit pkgs; }).guisu;
+
+  magpieSource = builtins.fetchTarball "https://github.com/yetone/magpie-releases/archive/refs/heads/main.tar.gz";
+  magpie = pkgs.callPackage "${magpieSource}/nix/package.nix" {
+    sources = builtins.fromJSON (builtins.readFile "${magpieSource}/nix/sources.json");
+  };
 in
 {
   programs.clash-verge = {
@@ -54,6 +59,7 @@ in
       gitui
       glab
       glow
+      gnumake
       go
       google-chrome
       gsettings-desktop-schemas
@@ -62,10 +68,12 @@ in
       hyperfine
       jq
       just
+      jujutsu
       kubernetes-helm
       lazygit
       llvm
       luarocks
+      magpie
       navi
       neovim
       nix-tree

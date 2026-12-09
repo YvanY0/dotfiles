@@ -1,11 +1,31 @@
 {
   "$declared": {
+    "cdi-cr": "https://github.com/kubevirt/containerized-data-importer/releases/download/{tag}/cdi-cr.yaml",
+    "cdi-operator": "https://github.com/kubevirt/containerized-data-importer/releases/download/{tag}/cdi-operator.yaml",
     "guisu": "github:YvanY0/guisu",
+    "kubevirt-cr": "https://github.com/kubevirt/kubevirt/releases/download/{tag}/kubevirt-cr.yaml",
+    "kubevirt-operator": "https://github.com/kubevirt/kubevirt/releases/download/{tag}/kubevirt-operator.yaml",
     "luciole": "github:noctalia-dev/luciole/cachix",
     "magpie": "github:yetone/magpie-releases",
     "nixpkgs-stable": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz",
     "nixpkgs-unstable": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
     "wowtype": "github:Gloridust/WowType/release"
+  },
+  "cdi-cr": {
+    "type": "fixed",
+    "url": "https://github.com/kubevirt/containerized-data-importer/releases/download/v1.66.1/cdi-cr.yaml",
+    "sha256": "sha256-pJf5DeYIwd8m+e5AlSiTc/FxMtdKIELKA+AMF8lk+Kc=",
+    "unpack": "file",
+    "tag": "v1.66.1",
+    "version": "1.66.1"
+  },
+  "cdi-operator": {
+    "type": "fixed",
+    "url": "https://github.com/kubevirt/containerized-data-importer/releases/download/v1.66.1/cdi-operator.yaml",
+    "sha256": "sha256-x9kr0bLuGjlSpZkAAEN8CNWBCfMcC9SKthiOwnoT4iQ=",
+    "unpack": "file",
+    "tag": "v1.66.1",
+    "version": "1.66.1"
   },
   "guisu": {
     "type": "github",
@@ -19,6 +39,22 @@
       "outHash": "sha256-3C+ENNfef3UumchOLkZgp0JhCy1CJdZSb+mBjtNWl68="
     },
     "public": true
+  },
+  "kubevirt-cr": {
+    "type": "fixed",
+    "url": "https://github.com/kubevirt/kubevirt/releases/download/v1.10.0/kubevirt-cr.yaml",
+    "sha256": "sha256-QxBhNtvOMxK9v96uYSqsr8bBLaUY0jP5BkW0aF2Eoq8=",
+    "unpack": "file",
+    "tag": "v1.10.0",
+    "version": "1.10.0"
+  },
+  "kubevirt-operator": {
+    "type": "fixed",
+    "url": "https://github.com/kubevirt/kubevirt/releases/download/v1.10.0/kubevirt-operator.yaml",
+    "sha256": "sha256-rTbr+KqyBsU44XRumsKVy3rEc0idwnuZpiJaF5Fem/I=",
+    "unpack": "file",
+    "tag": "v1.10.0",
+    "version": "1.10.0"
   },
   "luciole": {
     "type": "github",

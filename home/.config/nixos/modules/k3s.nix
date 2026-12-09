@@ -1,11 +1,7 @@
 { pkgs, ... }:
 
 let
-  manifest = repo: version: name: {
-    source = builtins.fetchurl "https://github.com/kubevirt/${repo}/releases/download/${version}/${name}.yaml";
-  };
-  kubevirtManifest = manifest "kubevirt" "v1.10.0";
-  cdiManifest = manifest "containerized-data-importer" "v1.66.1";
+  inputs = import ../.tack;
 in
 {
   environment.systemPackages = [ pkgs.unstable.kubevirt ];
@@ -19,10 +15,10 @@ in
       "--write-kubeconfig-mode=640"
     ];
     manifests = {
-      kubevirt-operator = kubevirtManifest "kubevirt-operator";
-      kubevirt-cr = kubevirtManifest "kubevirt-cr";
-      cdi-operator = cdiManifest "cdi-operator";
-      cdi-cr = cdiManifest "cdi-cr";
+      kubevirt-operator.source = inputs.kubevirt-operator;
+      kubevirt-cr.source = inputs.kubevirt-cr;
+      cdi-operator.source = inputs.cdi-operator;
+      cdi-cr.source = inputs.cdi-cr;
     };
   };
 }

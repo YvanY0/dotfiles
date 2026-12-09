@@ -8,6 +8,7 @@
 let
   inputs = import ../.tack;
   lucioleModule = (import "${inputs.luciole}" { }).nixosModule;
+  luciolePackage = (import "${inputs.luciole}" { }).package;
 in
 {
   imports = [ lucioleModule ];
@@ -15,6 +16,27 @@ in
   programs.luciole.enable = true;
 
   services.gvfs.enable = true;
+
+  # Luciole serves the FileChooser portal; other interfaces stay on GNOME/GTK.
+  xdg.portal = {
+    extraPortals = [
+      luciolePackage
+      pkgs.xdg-desktop-portal-gtk
+    ];
+    config.niri = lib.mkForce {
+      default = [
+        "gnome"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.Access" = "gtk";
+      "org.freedesktop.impl.portal.FileChooser" = [
+        "luciole"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.Notification" = "gtk";
+      "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+    };
+  };
 
   xdg.mime.defaultApplications = {
     "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
@@ -29,11 +51,6 @@ in
     package = pkgs.niri;
     useNautilus = false;
   };
-
-  xdg.portal.extraPortals = lib.mkForce [
-    pkgs.xdg-desktop-portal-gnome
-    pkgs.xdg-desktop-portal-gtk
-  ];
 
   services.displayManager.noctalia-greeter = {
     enable = lib.mkDefault true;

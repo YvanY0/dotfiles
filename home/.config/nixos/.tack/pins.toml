@@ -1,4 +1,10 @@
-# tack pins: Nix 通过 .tack/default.nix 读 pins.lock.json，本文件只驱动 tack update。
+# tack pins: Nix reads pins.lock.json via .tack/default.nix; this file drives tack update.
+# Update cadence (tack update <group>):
+#   nixpkgs  - weekly: stable stays frozen, unstable tracks tip
+#   k3s      - manually alongside k3s/kubevirt upgrades, operator and CRDs in sync
+#   apps     - monthly or as needed: magpie, guisu
+#   desktop  - monthly: luciole
+#   input    - low frequency: WowType
 [tack]
 type = "fetch"
 
@@ -6,9 +12,40 @@ type = "fetch"
 
 [inputs.nixpkgs.nixpkgs-stable]
 url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
+frozen = true
 
 [inputs.nixpkgs.nixpkgs-unstable]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+
+[groups.k3s]
+
+[inputs.k3s.kubevirt-operator]
+url       = "https://github.com/kubevirt/kubevirt/releases/download/{tag}/kubevirt-operator.yaml"
+type      = "fixed"
+unpack    = "file"
+tag       = "v{version}"
+tags_from = "https://api.github.com/repos/kubevirt/kubevirt/tags"
+
+[inputs.k3s.kubevirt-cr]
+url       = "https://github.com/kubevirt/kubevirt/releases/download/{tag}/kubevirt-cr.yaml"
+type      = "fixed"
+unpack    = "file"
+tag       = "v{version}"
+tags_from = "https://api.github.com/repos/kubevirt/kubevirt/tags"
+
+[inputs.k3s.cdi-operator]
+url       = "https://github.com/kubevirt/containerized-data-importer/releases/download/{tag}/cdi-operator.yaml"
+type      = "fixed"
+unpack    = "file"
+tag       = "v{version}"
+tags_from = "https://api.github.com/repos/kubevirt/containerized-data-importer/tags"
+
+[inputs.k3s.cdi-cr]
+url       = "https://github.com/kubevirt/containerized-data-importer/releases/download/{tag}/cdi-cr.yaml"
+type      = "fixed"
+unpack    = "file"
+tag       = "v{version}"
+tags_from = "https://api.github.com/repos/kubevirt/containerized-data-importer/tags"
 
 [groups.apps]
 

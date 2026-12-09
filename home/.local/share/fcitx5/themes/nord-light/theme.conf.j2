@@ -1,0 +1,99 @@
+# vim: ft=dosini
+# Nord 浅色：catppuccin latte-blue 结构，颜色替换为 Nord，圆角 SVG 面板/高亮。
+[Metadata]
+Name=Nord Light
+Name[zh_CN]=Nord 浅色
+Version=1.0
+Author=YvanYo
+Description=Nord light theme, catppuccin-fcitx5 layout, rounded
+ScaleWithDPI=True
+
+[InputPanel]
+Font=Sans 13
+Spacing=3
+
+# 普通候选字：Polar Night 文本色
+NormalColor={{ visual.nord.nord0 }}
+# 选中候选字：Snow Storm（落在 frost blue 高亮块上）
+HighlightCandidateColor={{ visual.nord.nord6 }}
+# 输入字符：Frost Blue
+HighlightColor={{ visual.nord.nord10 }}
+# 输入字符背景：Snow Storm 2
+HighlightBackgroundColor={{ visual.nord.nord4 }}
+# 选中候选的序号：Snow Storm（蓝块上）
+HighlightCandidateLabelColor={{ visual.nord.nord6 }}
+# 候选注释（拼音提示）：灰蓝弱化
+CandidateCommentColor={{ visual.nord.nord9 }}
+HighlightCandidateCommentColor={{ visual.nord.nord4 }}
+
+[InputPanel/TextMargin]
+Left=18
+Right=18
+Top=8
+Bottom=8
+
+[InputPanel/Background]
+# 圆角面板：Snow Storm 3
+Image=panel.svg
+
+[InputPanel/Background/Margin]
+Left=10
+Right=10
+Top=10
+Bottom=10
+
+[InputPanel/Highlight]
+# 圆角高亮：Frost Blue
+Image=highlight.svg
+
+[InputPanel/Highlight/Margin]
+Left=18
+Right=18
+Top=8
+Bottom=8
+
+[Menu]
+Font=Sans 10
+NormalColor={{ visual.nord.nord0 }}
+Spacing=3
+
+[Menu/Background]
+Color={{ visual.nord.nord6 }}
+
+[Menu/Background/Margin]
+Left=2
+Right=2
+Top=2
+Bottom=2
+
+[Menu/ContentMargin]
+Left=2
+Right=2
+Top=2
+Bottom=2
+
+[Menu/Highlight]
+# Frost Blue 浅
+Color={{ visual.nord.nord9 }}
+
+[Menu/Highlight/Margin]
+Left=10
+Right=10
+Top=5
+Bottom=5
+
+[Menu/Separator]
+# Snow Storm 2
+Color={{ visual.nord.nord4 }}
+
+[Menu/CheckBox]
+Image=radio.png
+
+[Menu/SubMenu]
+Image=arrow.png
+
+[Menu/TextMargin]
+Left=5
+Right=5
+Top=5
+Bottom=5

@@ -14,6 +14,7 @@ popup_borders = false
 screen_time_colorize_icons = true
 settings_window_translucent = true
 time_format = "{:%H:%M:%S}"
+clipboard_keep_from_closed_apps = false
 
 [shell.launcher]
 app_grid = true
@@ -84,7 +85,7 @@ layer = "overlay"
 reserve_space = false
 background_opacity = 0.75
 start = ["workspaces"]
-center = ["clock", "media", "weather", "davemhammer/k8s-status:status"]
+center = ["clock", "media", "weather"]
 concave_edge_corners = false
 contact_shadow = false
 shadow = false
@@ -92,6 +93,7 @@ end = [
   "tray",
   "notifications",
   "clipboard",
+  "notes_button",
   "network",
   "bluetooth",
   "volume",
@@ -128,13 +130,21 @@ rotate_album_art = true
 title_scroll = "on_hover"
 
 [widget.network]
-peek = true
+show_label = false
+show_tooltip = false
 
 [widget.notifications]
 hide_when_no_unread = true
 
 [widget.taskbar]
 colorize_icons = true
+
+[widget.notes_button]
+type = "custom_button"
+glyph = "notes"
+
+[widget.notes_button.actions]
+left = "panel-toggle noctalia/notes:panel"
 
 [widget.tray]
 detached_panel = false
@@ -325,14 +335,8 @@ scheduled_day_brightness = 0.99
 
 # ── Misc ──────────────────────────────────────────────────────────────────────
 [plugins]
-enabled = ["noctalia/notes", "davemhammer/k8s-status"]
+enabled = ["noctalia/notes"]
 
-[plugin_settings."davemhammer/k8s-status"]
-kubeconfig = ""
-manager_placement = "attached"
-
-[widget."davemhammer/k8s-status:status"]
-show_counts = false
 
 [hooks]
 started = "noctalia msg wallpaper-random"

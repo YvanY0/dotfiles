@@ -1,11 +1,13 @@
 # Platform-specific ignore patterns (relative to rootEntry)
 darwin = [
   ".config/git/nix-cache.conf",
+  ".config/fcitx5/",
   ".config/kitty/",
   ".config/luciole/",
   ".config/niri/",
   ".config/nixos/",
   ".config/noctalia/",
+  ".local/share/fcitx5/",
 ]
 
 linux = [

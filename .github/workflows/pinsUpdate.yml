@@ -1,0 +1,77 @@
+name: Pins Update
+
+# Update tack pins by group on separate cadences:
+#   weekly  - nixpkgs (stable stays frozen)
+#   monthly - apps, desktop, input
+# The k3s group is updated manually alongside k3s/kubevirt upgrades.
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 04:00 UTC: weekly group
+    - cron: "0 5 1 * *" # 1st of month 05:00 UTC: monthly groups
+  workflow_dispatch:
+    inputs:
+      tack_arguments:
+        description: "tack update arguments (pin or group names)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08c6da317b7324f5d5aee3e05738a992a4c9c98f # v5
+
+      - name: Resolve tack arguments from schedule
+        id: args
+        run: |
+          if [[ -n "${{ inputs.tack_arguments }}" ]]; then
+            echo "args=${{ inputs.tack_arguments }}" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ github.event.schedule }}" == "0 5 1 * *" ]]; then
+            echo "args=apps desktop input" >> "$GITHUB_OUTPUT"
+          else
+            echo "args=nixpkgs" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@0b0c0b2b8f1e0d0f9e9d6b7c5b6d4e7f8a9b0c1d # v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update pins
+        id: pins
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tack="$(nix build --no-link --print-out-paths nixpkgs#tack)/bin/tack"
+          "$tack" update ${{ steps.args.outputs.args }} 2>&1 | tee /tmp/tack.log
+          if git diff --quiet -- .tack; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo "### tack update ${{ steps.args.outputs.args }}"
+              echo '```'
+              cat /tmp/tack.log
+              echo '```'
+            } > /tmp/body.md
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open pull request
+        if: steps.pins.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C pins-update
+          git commit --all --message "pins: update ${{ steps.args.outputs.args }}"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/pins-update
+          gh pr view pins-update --json state --jq .state >/dev/null 2>&1 \
+            && gh pr edit pins-update --body-file /tmp/body.md \
+            || gh pr create --head pins-update --base "${{ github.ref_name }}" --title "pins: update ${{ steps.args.outputs.args }}" --body-file /tmp/body.md

@@ -6,8 +6,8 @@
 }:
 
 let
-  lucioleSource = builtins.fetchTarball "https://github.com/noctalia-dev/luciole/archive/refs/heads/cachix.tar.gz";
-  lucioleModule = (import "${lucioleSource}" { }).nixosModule;
+  inputs = import ../.tack;
+  lucioleModule = (import "${inputs.luciole}" { }).nixosModule;
 in
 {
   imports = [ lucioleModule ];

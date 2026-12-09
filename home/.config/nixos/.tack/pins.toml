@@ -1,0 +1,29 @@
+# tack pins: Nix 通过 .tack/default.nix 读 pins.lock.json，本文件只驱动 tack update。
+[tack]
+type = "fetch"
+
+[groups.nixpkgs]
+
+[inputs.nixpkgs.nixpkgs-stable]
+url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
+
+[inputs.nixpkgs.nixpkgs-unstable]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+
+[groups.apps]
+
+[inputs.apps.magpie]
+url = "github:yetone/magpie-releases"
+
+[inputs.apps.guisu]
+url = "github:YvanY0/guisu"
+
+[groups.desktop]
+
+[inputs.desktop.luciole]
+url = "github:noctalia-dev/luciole/cachix"
+
+[groups.input]
+
+[inputs.input.wowtype]
+url = "github:Gloridust/WowType/release"

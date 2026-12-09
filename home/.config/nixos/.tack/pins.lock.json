@@ -1,0 +1,78 @@
+{
+  "$declared": {
+    "guisu": "github:YvanY0/guisu",
+    "luciole": "github:noctalia-dev/luciole/cachix",
+    "magpie": "github:yetone/magpie-releases",
+    "nixpkgs-stable": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz",
+    "nixpkgs-unstable": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
+    "wowtype": "github:Gloridust/WowType/release"
+  },
+  "guisu": {
+    "type": "github",
+    "owner": "YvanY0",
+    "repo": "guisu",
+    "rev": "ccf9827d66df3db821e9de07c8ecf6a857a2b193",
+    "narHash": "sha256-2t57hAfX0PfFGCv1X3aQSkl4y1ZxCZAIamE5fZI96II=",
+    "lastModified": 1796812886,
+    "archive": {
+      "hash": "sha256-sK4sPh24HbkII8ezT7HmR1rfURD/RpGG2LZrnlR1vm8=",
+      "outHash": "sha256-3C+ENNfef3UumchOLkZgp0JhCy1CJdZSb+mBjtNWl68="
+    },
+    "public": true
+  },
+  "luciole": {
+    "type": "github",
+    "owner": "noctalia-dev",
+    "repo": "luciole",
+    "rev": "29c1b6e671705ca7214ab301c95346ef6dadd4f3",
+    "narHash": "sha256-mBs6BBjwDwjmxKKwKX7lETnAwXVpUqZyvl5vT/zZywI=",
+    "lastModified": 1796812564,
+    "archive": {
+      "hash": "sha256-/AaJ0svhrggYA+vgqnBVQvBVtDhZZykxjjAE6zr8gWc=",
+      "outHash": "sha256-+HgJ8+BH13EXEZuDJFvWoX51wwPY2Z0i9JYzJFosdZ0="
+    },
+    "public": true
+  },
+  "magpie": {
+    "type": "github",
+    "owner": "yetone",
+    "repo": "magpie-releases",
+    "rev": "7cb0923d209ff0a7db9295088b46c635d729230c",
+    "narHash": "sha256-VHxjvWwDDG8jqMMRdgZGXjMf6SX3upKAyo5TrAO91FU=",
+    "lastModified": 1796812999,
+    "archive": {
+      "hash": "sha256-X4yj1QH20HPz1YiweSTxvGiBLAPRxjvGUgKjIJ6Ashw=",
+      "outHash": "sha256-dYbmKcsBv2JuiUBB1/Rn4FqI7YWpP+Nq5S8pEXOGYd8="
+    },
+    "public": true
+  },
+  "nixpkgs-stable": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1344.c8885d2a398f/nixexprs.tar.xz?lastModified=1796465000&rev=c8885d2a398f53541d10ffc942829889bb43c941",
+    "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
+    "narHash": "sha256-hCvvJHIIXqLkWF3s8ea3wXsDV8QvGEtaSucBEtKTRHg=",
+    "lastModified": 1796465000,
+    "archive": null
+  },
+  "nixpkgs-unstable": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.xz?lastModified=1796541329&rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+    "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
+    "lastModified": 1796541329,
+    "archive": null
+  },
+  "wowtype": {
+    "type": "github",
+    "owner": "Gloridust",
+    "repo": "WowType",
+    "rev": "ac5b98ba6d2eee5c4257ca6443ffa2d2de9db317",
+    "narHash": "sha256-tFCSpj03iHFCAVUCjcz2VqUbjQ79+PAoohwUJnFSkJQ=",
+    "lastModified": 1796581532,
+    "archive": {
+      "hash": "sha256-sTfyAuJCCHh4F/hsUWkogBhodKRulnsT2vrSXIai8HE=",
+      "outHash": "sha256-F1oJkCkfEgjwG5y81nAVpKrHy64EMZjMuYrTNKsmaXc="
+    },
+    "public": true
+  }
+}

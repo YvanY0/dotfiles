@@ -1,8 +1,5 @@
 { lib, pkgs, ... }:
 
-let
-  nixosVersions = import ../versions.nix;
-in
 {
   nixpkgs.config.allowUnfree = true;
 
@@ -11,7 +8,9 @@ in
       "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
     ];
     extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
   };
 
   nix.channel.enable = false;
@@ -26,16 +25,6 @@ in
     "nixos-config=${toString ../configuration.nix}"
     "nixos-system=${toString ../system.nix}"
   ];
-
-  nix.registry.nixpkgs.to = {
-    type = "tarball";
-    url = "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixos-${nixosVersions.channel}/nixexprs.tar.zst";
-  };
-
-  nix.registry.unstable.to = {
-    type = "tarball";
-    url = "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixpkgs-unstable/nixexprs.tar.zst";
-  };
 
   programs.nix-ld = {
     enable = true;

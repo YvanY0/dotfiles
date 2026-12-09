@@ -1,27 +1,15 @@
 { pkgs, lib, ... }:
 
 let
-  magpieSource = builtins.fetchTarball "https://github.com/yetone/magpie-releases/archive/refs/heads/main.tar.gz";
+  tackInputs = import ../.tack;
+
+  magpieSource = tackInputs.magpie;
   magpie = pkgs.callPackage "${magpieSource}/nix/package.nix" {
     sources = builtins.fromJSON (builtins.readFile "${magpieSource}/nix/sources.json");
   };
 
-  guisu = pkgs.stdenv.mkDerivation {
-    pname = "guisu";
-    version = "latest";
-    src = pkgs.fetchurl {
-      url = "https://github.com/YvanY0/guisu/releases/latest/download/guisu-x86_64-unknown-linux-gnu.tar.xz";
-      sha256 = "sha256-WvCHRHCJfJQlqPLk6ieZIec+WzEvayCb6ZAfM0bUiaQ=";
-    };
-    sourceRoot = "guisu-x86_64-unknown-linux-gnu";
-    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
-    buildInputs = [ pkgs.openssl pkgs.zlib pkgs.stdenv.cc.cc.lib ];
-    dontConfigure = true;
-    dontBuild = true;
-    installPhase = ''
-      install -Dm755 guisu $out/bin/guisu
-    '';
-  };
+  guisuSource = tackInputs.guisu;
+  guisu = pkgs.callPackage "${guisuSource}/nix/package.nix" { };
 in
 {
   programs.clash-verge = {
@@ -135,6 +123,7 @@ in
       kitty
       mise
       pi-coding-agent
+      tack
     ])
     ++ [ guisu ];
 

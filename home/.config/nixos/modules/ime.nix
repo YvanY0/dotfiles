@@ -1,10 +1,13 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
-  src = builtins.fetchGit {
-    url = "https://github.com/Gloridust/WowType.git";
-    ref = "release";
-  };
+  inputs = import ../.tack;
+  src = inputs.wowtype;
 
   wowtype = pkgs.callPackage "${src}/nix/package.nix" { };
 

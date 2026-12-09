@@ -1,10 +1,8 @@
 { ... }:
 
 let
-  nixosVersions = import ./versions.nix;
-  unstableNixpkgs = builtins.fetchTarball {
-    url = "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixpkgs-unstable/nixexprs.tar.zst";
-  };
+  inputs = import ./.tack;
+  unstableNixpkgs = inputs.nixpkgs-unstable;
 in
 {
   xdg.directories.enable = true;
@@ -33,5 +31,5 @@ in
     ./modules/users.nix
   ];
 
-  system.stateVersion = nixosVersions.stateVersion;
+  system.stateVersion = "26.05";
 }

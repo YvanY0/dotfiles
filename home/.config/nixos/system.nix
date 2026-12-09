@@ -1,7 +1,6 @@
 let
-  nixosVersions = import ./versions.nix;
-  nixpkgs = builtins.fetchTarball "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/nixos-${nixosVersions.channel}/nixexprs.tar.zst";
+  inputs = import ./.tack;
 in
-import "${nixpkgs}/nixos" {
+import "${inputs.nixpkgs-stable}/nixos" {
   configuration.imports = [ ./configuration.nix ];
 }

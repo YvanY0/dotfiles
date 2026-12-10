@@ -13,6 +13,10 @@ in
 {
   imports = [ lucioleModule ];
 
+  environment.systemPackages = with pkgs; [
+    (papirus-nord.override { accent = "frostblue1"; })
+  ];
+
   programs.luciole.enable = true;
 
   services.gvfs.enable = true;

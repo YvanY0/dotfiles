@@ -202,7 +202,6 @@ type = "power_profile"
 colorize_icons = true
 
 [osd]
-background_opacity = 0.9
 border = false
 
 # ── Lock screen ───────────────────────────────────────────────────────────────

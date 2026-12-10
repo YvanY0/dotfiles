@@ -83,6 +83,8 @@ brew "neovim"
 brew "ninja"
 # Modern shell for the GitHub era
 brew "nushell"
+# AI coding agent, built for the terminal
+brew "opencode"
 # AI agent toolkit
 brew "pi-coding-agent"
 # Pinentry for GPG on Mac
@@ -159,11 +161,17 @@ cask "font-sarasa-gothic"
 cask "font-symbols-only-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Menu bar manager
-cask "jordanbaird-ice"
 # File archiver
 cask "keka"
 # Model gateway for AI coding agents
 cask "magpie"
+# Open-source download manager
+cask "motrix"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
+# IDE for orchestrating AI coding agents across terminals and worktrees
+cask "stablyai/orca/orca"
+# Application launcher and productivity tool
+cask "tinycast"
 # Multiplayer code editor
 cask "zed"

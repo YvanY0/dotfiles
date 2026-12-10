@@ -1,6 +1,7 @@
 fontFamily = "Maple Mono NF CN"
 alternateFontFamily = "iMWritingMono Nerd Font Mono"
 symbolFontFamily = "Symbols Nerd Font Mono"
+imeFontFamily = "LXGW WenKai"
 fontSize = 15
 
 [terminal]

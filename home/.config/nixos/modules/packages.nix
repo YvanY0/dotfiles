@@ -27,6 +27,7 @@ in
   fonts.packages = with pkgs; [
     font-awesome
     inter
+    lxgw-wenkai
     maple-mono.NF-CN
     monaspace
     nerd-fonts.im-writing

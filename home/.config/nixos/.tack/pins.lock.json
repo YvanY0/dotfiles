@@ -16,16 +16,16 @@
     "url": "https://github.com/kubevirt/containerized-data-importer/releases/download/v1.66.1/cdi-cr.yaml",
     "sha256": "sha256-pJf5DeYIwd8m+e5AlSiTc/FxMtdKIELKA+AMF8lk+Kc=",
     "unpack": "file",
-    "tag": "v1.66.1",
-    "version": "1.66.1"
+    "tag": "v1.67.0",
+    "version": "1.67.0"
   },
   "cdi-operator": {
     "type": "fixed",
-    "url": "https://github.com/kubevirt/containerized-data-importer/releases/download/v1.66.1/cdi-operator.yaml",
-    "sha256": "sha256-x9kr0bLuGjlSpZkAAEN8CNWBCfMcC9SKthiOwnoT4iQ=",
+    "url": "https://github.com/kubevirt/containerized-data-importer/releases/download/v1.67.0/cdi-operator.yaml",
+    "sha256": "sha256-nyGqGm/Kn6T0qlf0Hlx2LwOb1lZFIG+8IPaR/yOuhwM=",
     "unpack": "file",
-    "tag": "v1.66.1",
-    "version": "1.66.1"
+    "tag": "v1.67.0",
+    "version": "1.67.0"
   },
   "guisu": {
     "type": "github",
@@ -60,12 +60,12 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "luciole",
-    "rev": "29c1b6e671705ca7214ab301c95346ef6dadd4f3",
-    "narHash": "sha256-mBs6BBjwDwjmxKKwKX7lETnAwXVpUqZyvl5vT/zZywI=",
-    "lastModified": 1796812564,
+    "rev": "fec4265c3a3fc55834972b47eed1b527b6afa2c6",
+    "narHash": "sha256-ehNYRZqG7XBcY6NTmN1AdG5LUVPoSDoxHGA+g2bhdbk=",
+    "lastModified": 1796855524,
     "archive": {
-      "hash": "sha256-/AaJ0svhrggYA+vgqnBVQvBVtDhZZykxjjAE6zr8gWc=",
-      "outHash": "sha256-+HgJ8+BH13EXEZuDJFvWoX51wwPY2Z0i9JYzJFosdZ0="
+      "hash": "sha256-QBLzKTt/oyXHX1v4r9Y2iuX6iWwwfrrxfKhVD0Is3uc=",
+      "outHash": "sha256-cEu1PQ9BrTdwgoOfuR9FzwW+9ZZs1OPHYbe/5BV1O5k="
     },
     "public": true
   },
@@ -73,12 +73,12 @@
     "type": "github",
     "owner": "yetone",
     "repo": "magpie-releases",
-    "rev": "7cb0923d209ff0a7db9295088b46c635d729230c",
-    "narHash": "sha256-VHxjvWwDDG8jqMMRdgZGXjMf6SX3upKAyo5TrAO91FU=",
-    "lastModified": 1796812999,
+    "rev": "e542d3cd15cade053a01381d4771377d082dd114",
+    "narHash": "sha256-olSybXgB+ME3v1iAIqeqLDqyHArtV8isAnBXzVZVi+o=",
+    "lastModified": 1796894027,
     "archive": {
-      "hash": "sha256-X4yj1QH20HPz1YiweSTxvGiBLAPRxjvGUgKjIJ6Ashw=",
-      "outHash": "sha256-dYbmKcsBv2JuiUBB1/Rn4FqI7YWpP+Nq5S8pEXOGYd8="
+      "hash": "sha256-MUMT8wz22iRAv94s6D9iUDOVmoBzeHm7yxuaNabQxrQ=",
+      "outHash": "sha256-BxMM6OU1dnUrBsRtITaYqWrAuaDYYoO3remxwekiDaU="
     },
     "public": true
   },

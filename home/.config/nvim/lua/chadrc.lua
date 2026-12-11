@@ -7,6 +7,7 @@ local M = {}
 
 M.base46 = {
   theme = "nord",
+  transparency = true,
 }
 
 -- M.nvdash = { load_on_startup = true }

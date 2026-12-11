@@ -17,7 +17,7 @@ return {
     hl(0, "SnacksDashboardTitle", { fg = colors.blue, bold = true })
     hl(0, "SnacksDashboardDir", { fg = colors.blue })
     hl(0, "SnacksDashboardFile", { fg = colors.white })
-    hl(0, "SnacksDashboardNormal", { fg = colors.white, bg = colors.black })
+    hl(0, "SnacksDashboardNormal", { fg = colors.white, bg = "none" })
     hl(0, "SnacksDashboardSpecial", { fg = colors.purple })
     hl(0, "SnacksDashboardTerminal", { fg = colors.green })
     hl(0, "SnacksPickerBoxBorder", { fg = colors.grey })

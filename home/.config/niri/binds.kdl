@@ -22,11 +22,11 @@ binds {
     Super+Ctrl+O repeat=false { toggle-overview; }
     Super+Ctrl+F { fullscreen-window; }
 
-    Super+Shift+3 { screenshot-screen; }
-    Super+Shift+4 { screenshot; }
-    Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
+    Super+Shift+3 { spawn "noctalia" "msg" "screenshot-fullscreen" "--copy-to-clipboard" "--no-save-to-file"; }
+    Super+Shift+4 { spawn "noctalia" "msg" "screenshot-region" "--copy-to-clipboard" "--no-save-to-file"; }
+    Print { spawn "noctalia" "msg" "screenshot-region" "--copy-to-clipboard" "--no-save-to-file"; }
+    Ctrl+Print { spawn "noctalia" "msg" "screenshot-fullscreen" "--copy-to-clipboard" "--no-save-to-file"; }
+    Alt+Print { spawn "noctalia" "msg" "screenshot-window" "--copy-to-clipboard" "--no-save-to-file"; }
 
     Super+Ctrl+Left  { focus-column-left; }
     Super+Ctrl+Down  { focus-window-down; }

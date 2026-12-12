@@ -5,6 +5,7 @@
 # IDEs and Editors
 .vscode/
 .idea/
+.orca/
 *.swp
 *.tmp
 *.bak

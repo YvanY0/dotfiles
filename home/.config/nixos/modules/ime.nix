@@ -11,9 +11,6 @@ let
 
   wowtype = pkgs.callPackage "${src}/nix/package.nix" { };
 
-  # 去掉启动器里用不到 Fcitx 5 配置界面：
-  # - withConfigtool = false：不再打包 configtool（不含 Fcitx 5 Migration / Keyboard layout viewer）
-  # - 再删掉核心包自带的 Fcitx 5 Configuration 入口
   fcitx5Clean = pkgs.runCommand "fcitx5-with-addons-clean" { } ''
     cp -r --reflink=auto ${fcitx5WithAddons} $out
     chmod -R u+w $out

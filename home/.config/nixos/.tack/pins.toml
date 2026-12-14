@@ -1,10 +1,3 @@
-# tack pins: Nix reads pins.lock.json via .tack/default.nix; this file drives tack update.
-# Update cadence (tack update <group>):
-#   nixpkgs  - weekly: stable stays frozen, unstable tracks tip
-#   k3s      - manually alongside k3s/kubevirt upgrades, operator and CRDs in sync
-#   apps     - monthly or as needed: magpie, guisu
-#   desktop  - monthly: luciole
-#   input    - low frequency: WowType
 [tack]
 type = "fetch"
 
@@ -55,12 +48,11 @@ url = "github:yetone/magpie-releases"
 [inputs.apps.guisu]
 url = "github:YvanY0/guisu"
 
-[groups.desktop]
-
-[inputs.desktop.luciole]
-url = "github:noctalia-dev/luciole/cachix"
-
 [groups.input]
 
 [inputs.input.wowtype]
 url = "github:Gloridust/WowType/release"
+
+[inputs.llm-agents]
+url = "github:numtide/llm-agents.nix"
+type = "flake"

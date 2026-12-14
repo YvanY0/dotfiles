@@ -1,6 +1,7 @@
 # Modular Nushell Configuration
 $env.LANG = "en_US.UTF-8"
-$env.LC_ALL = "en_US.UTF-8"
+$env.LC_TIME = "zh_CN.UTF-8"
+$env.LC_MESSAGES = "en_US.UTF-8"
 
 source ($nu.default-config-dir | path join "conf.d" "00_utils.nu")
 

@@ -10,6 +10,9 @@ let
 
   guisuSource = tackInputs.guisu;
   guisu = pkgs.callPackage "${guisuSource}/nix/package.nix" { };
+
+  llmAgentsPkgs = pkgs.unstable.extend tackInputs.llm-agents.overlays.shared-nixpkgs;
+  orca = llmAgentsPkgs.llm-agents.orca;
 in
 {
   programs.clash-verge = {
@@ -18,7 +21,6 @@ in
     serviceMode = true;
   };
 
-  # 上游 unit 的 ProtectSystem=strict 导致 service 无法写状态目录
   systemd.services.clash-verge.serviceConfig = {
     StateDirectory = "clash-verge-service";
     ReadWritePaths = [ "/var/lib/clash-verge-service" ];
@@ -40,6 +42,7 @@ in
       age
       bat
       bottom
+      bubblewrap
       bun
       cabal-install
       carapace
@@ -47,6 +50,7 @@ in
       delta
       dig
       direnv
+      dmidecode
       dust
       duf
       eza
@@ -75,6 +79,7 @@ in
       kubernetes-helm
       lazygit
       llvm
+      lshw
       luarocks
       magpie
       navi
@@ -91,6 +96,7 @@ in
       prek
       prettier
       protobuf
+      python3
       rbw
       ripgrep
       rtk
@@ -117,16 +123,21 @@ in
     ])
     ++ (with pkgs.unstable; [
       clashtui
+      claude-code
       cloud-hypervisor
+      codex
       firecracker
       ghostty
+      jira-cli-go
       k9s
       kitty
+      luciole
       mise
+      opencode
       pi-coding-agent
       tack
     ])
-    ++ [ guisu ];
+    ++ [ guisu orca ];
 
   environment.extraOutputsToInstall = [ "dev" ];
 

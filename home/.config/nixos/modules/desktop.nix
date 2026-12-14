@@ -5,26 +5,16 @@
   ...
 }:
 
-let
-  inputs = import ../.tack;
-  lucioleModule = (import "${inputs.luciole}" { }).nixosModule;
-  luciolePackage = (import "${inputs.luciole}" { }).package;
-in
 {
-  imports = [ lucioleModule ];
-
   environment.systemPackages = with pkgs; [
     (papirus-nord.override { accent = "frostblue1"; })
   ];
 
-  programs.luciole.enable = true;
-
   services.gvfs.enable = true;
 
-  # Luciole serves the FileChooser portal; other interfaces stay on GNOME/GTK.
   xdg.portal = {
     extraPortals = [
-      luciolePackage
+      pkgs.unstable.luciole
       pkgs.xdg-desktop-portal-gtk
     ];
     config.niri = lib.mkForce {

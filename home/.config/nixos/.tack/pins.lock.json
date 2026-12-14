@@ -5,7 +5,7 @@
     "guisu": "github:YvanY0/guisu",
     "kubevirt-cr": "https://github.com/kubevirt/kubevirt/releases/download/{tag}/kubevirt-cr.yaml",
     "kubevirt-operator": "https://github.com/kubevirt/kubevirt/releases/download/{tag}/kubevirt-operator.yaml",
-    "luciole": "github:noctalia-dev/luciole/cachix",
+    "llm-agents": "github:numtide/llm-agents.nix",
     "magpie": "github:yetone/magpie-releases",
     "nixpkgs-stable": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz",
     "nixpkgs-unstable": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
@@ -31,12 +31,12 @@
     "type": "github",
     "owner": "YvanY0",
     "repo": "guisu",
-    "rev": "ccf9827d66df3db821e9de07c8ecf6a857a2b193",
-    "narHash": "sha256-2t57hAfX0PfFGCv1X3aQSkl4y1ZxCZAIamE5fZI96II=",
-    "lastModified": 1796812886,
+    "rev": "f70c77b7d463679afeb55bf13421a1d32f07fefe",
+    "narHash": "sha256-mULKh3HMMorU1KFuFgKDykBXKTJiyLlIl9p+j770JdY=",
+    "lastModified": 1797208053,
     "archive": {
-      "hash": "sha256-sK4sPh24HbkII8ezT7HmR1rfURD/RpGG2LZrnlR1vm8=",
-      "outHash": "sha256-3C+ENNfef3UumchOLkZgp0JhCy1CJdZSb+mBjtNWl68="
+      "hash": "sha256-uJc5BK2Spv0JlVmHjC3EPYv59yNiQmVbBqFwAnrUVRM=",
+      "outHash": "sha256-31U7QcM/+p5Bey8oTDXQqGCMD+ig6aTF0eg8YEk1xY4="
     },
     "public": true
   },
@@ -56,29 +56,25 @@
     "tag": "v1.10.0",
     "version": "1.10.0"
   },
-  "luciole": {
+  "llm-agents": {
     "type": "github",
-    "owner": "noctalia-dev",
-    "repo": "luciole",
-    "rev": "fec4265c3a3fc55834972b47eed1b527b6afa2c6",
-    "narHash": "sha256-ehNYRZqG7XBcY6NTmN1AdG5LUVPoSDoxHGA+g2bhdbk=",
-    "lastModified": 1796855524,
-    "archive": {
-      "hash": "sha256-QBLzKTt/oyXHX1v4r9Y2iuX6iWwwfrrxfKhVD0Is3uc=",
-      "outHash": "sha256-cEu1PQ9BrTdwgoOfuR9FzwW+9ZZs1OPHYbe/5BV1O5k="
-    },
+    "owner": "numtide",
+    "repo": "llm-agents.nix",
+    "rev": "74eb504725e496cc94f6b8d9092ec09bda4a009e",
+    "narHash": "sha256-UImoV5FV4aukterQMq4jKYE2kC90qw8UqGq39qScArc=",
+    "lastModified": 1797151152,
     "public": true
   },
   "magpie": {
     "type": "github",
     "owner": "yetone",
     "repo": "magpie-releases",
-    "rev": "e542d3cd15cade053a01381d4771377d082dd114",
-    "narHash": "sha256-olSybXgB+ME3v1iAIqeqLDqyHArtV8isAnBXzVZVi+o=",
-    "lastModified": 1796894027,
+    "rev": "81eab0d7556a99a120f969dc3f01cf1d96b9dc39",
+    "narHash": "sha256-X69S+gej8cnnYKXZuB8E6DMnBnNHIPlXcoEsE89sTr8=",
+    "lastModified": 1797211443,
     "archive": {
-      "hash": "sha256-MUMT8wz22iRAv94s6D9iUDOVmoBzeHm7yxuaNabQxrQ=",
-      "outHash": "sha256-BxMM6OU1dnUrBsRtITaYqWrAuaDYYoO3remxwekiDaU="
+      "hash": "sha256-9Qa2jHqnmLX2qlq3p7HkyTXxO01l3ghNcSaPGdzIkPo=",
+      "outHash": "sha256-a4o+4+2QXwp/4hB7D6bR7Zu036qLcQZhxfDUQ7tX+Qs="
     },
     "public": true
   },
@@ -92,10 +88,10 @@
   },
   "nixpkgs-unstable": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.xz?lastModified=1796541329&rev=f13cc2263db2091fb4650f8029eb334455cbde33",
-    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
-    "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
-    "lastModified": 1796541329,
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.xz?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
+    "lastModified": 1796840808,
     "archive": null
   },
   "wowtype": {

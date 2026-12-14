@@ -121,7 +121,7 @@ hide_when_plugged = true
 hide_when_no_connected_device = true
 
 [widget.clock]
-format = "{:%a %H:%M:%S}"
+format = "{:%Y-%m-%d %A %H:%M:%S}"
 
 [widget.media]
 artist_first = true
@@ -147,8 +147,9 @@ glyph = "notes"
 left = "panel-toggle noctalia/notes:panel"
 
 [widget.tray]
+hidden = ["wowtype"]
 detached_panel = false
-drawer = true
+drawer = false
 drawer_background_opacity = 0.5
 drawer_item_size = 18.0
 

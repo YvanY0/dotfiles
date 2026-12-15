@@ -8,7 +8,27 @@
 {
   environment.systemPackages = with pkgs; [
     (papirus-nord.override { accent = "frostblue1"; })
+    nordzy-cursor-theme
   ];
+
+  environment.sessionVariables = {
+    XCURSOR_THEME = "Nordzy-cursors";
+    XCURSOR_SIZE = "24";
+  };
+
+  programs.dconf = {
+    enable = true;
+    profiles.user.databases = [
+      {
+        settings = {
+          "org/gnome/desktop/interface" = {
+            cursor-theme = "Nordzy-cursors";
+            cursor-size = lib.gvariant.mkInt32 24;
+          };
+        };
+      }
+    ];
+  };
 
   services.gvfs.enable = true;
 
@@ -54,16 +74,15 @@
       keyboard.layout = lib.mkDefault "us";
     };
     cursorTheme = {
-      package = lib.mkDefault pkgs.bibata-cursors;
-      name = lib.mkDefault "Bibata-Modern-Ice";
+      package = lib.mkDefault pkgs.nordzy-cursor-theme;
+      name = lib.mkDefault "Nordzy-cursors";
     };
   };
 
-  services.greetd.settings.default_session.command = lib.mkForce (
+  services.greetd.settings.default_session.command =
     "${lib.getExe' pkgs.coreutils "env"} "
     + "XDG_DATA_DIRS=${config.services.displayManager.sessionData.desktops}/share "
-    + "${config.services.displayManager.noctalia-greeter.package}/bin/noctalia-greeter-session"
-  );
+    + lib.getExe' config.services.displayManager.noctalia-greeter.package "noctalia-greeter-session";
 
   programs.openlogi.enable = true;
 

@@ -31,12 +31,12 @@
     "type": "github",
     "owner": "YvanY0",
     "repo": "guisu",
-    "rev": "f70c77b7d463679afeb55bf13421a1d32f07fefe",
-    "narHash": "sha256-mULKh3HMMorU1KFuFgKDykBXKTJiyLlIl9p+j770JdY=",
-    "lastModified": 1797208053,
+    "rev": "597c03a5ac7d74c0ae120b00d14b8741077ffbf2",
+    "narHash": "sha256-id6vVg24CktBZ7HfsmxnS0WcUdvYJDnGo0RwIAG1Kss=",
+    "lastModified": 1797399644,
     "archive": {
-      "hash": "sha256-uJc5BK2Spv0JlVmHjC3EPYv59yNiQmVbBqFwAnrUVRM=",
-      "outHash": "sha256-31U7QcM/+p5Bey8oTDXQqGCMD+ig6aTF0eg8YEk1xY4="
+      "hash": "sha256-9puC3obvqii//aSzAVcYNS1/iXwhyUY1LNDFYCr+eXc=",
+      "outHash": "sha256-MSzC7dnowLgUqxVSKjQ+1+uuqc3VQgN3eAZHATkvmiw="
     },
     "public": true
   },

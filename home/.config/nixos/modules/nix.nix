@@ -22,6 +22,8 @@
     "nixos-system=${toString ../system.nix}"
   ];
 
+  services.envfs.enable = true;
+
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [

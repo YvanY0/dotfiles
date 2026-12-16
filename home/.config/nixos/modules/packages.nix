@@ -26,6 +26,11 @@ in
     ReadWritePaths = [ "/var/lib/clash-verge-service" ];
   };
 
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
+
   fonts.packages = with pkgs; [
     font-awesome
     inter
@@ -137,7 +142,10 @@ in
       pi-coding-agent
       tack
     ])
-    ++ [ guisu orca ];
+    ++ [
+      guisu
+      orca
+    ];
 
   environment.extraOutputsToInstall = [ "dev" ];
 

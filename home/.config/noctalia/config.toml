@@ -36,10 +36,6 @@ action = "logout"
 variant = "outline"
 
 [[shell.session.actions]]
-action = "lock_and_suspend"
-variant = "secondary"
-
-[[shell.session.actions]]
 action = "reboot"
 variant = "primary"
 

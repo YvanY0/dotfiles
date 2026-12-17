@@ -25,6 +25,7 @@ in
     ./modules/locale.nix
     ./modules/networking.nix
     ./modules/nix.nix
+    ./modules/nvidia.nix
     ./modules/packages.nix
     ./modules/services.nix
     ./modules/shell.nix

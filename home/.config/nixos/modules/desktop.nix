@@ -72,17 +72,13 @@
     settings = {
       cursor.size = lib.mkDefault 24;
       keyboard.layout = lib.mkDefault "us";
+      appearance.hide_logo = lib.mkDefault true;
     };
     cursorTheme = {
       package = lib.mkDefault pkgs.nordzy-cursor-theme;
       name = lib.mkDefault "Nordzy-cursors";
     };
   };
-
-  services.greetd.settings.default_session.command =
-    "${lib.getExe' pkgs.coreutils "env"} "
-    + "XDG_DATA_DIRS=${config.services.displayManager.sessionData.desktops}/share "
-    + lib.getExe' config.services.displayManager.noctalia-greeter.package "noctalia-greeter-session";
 
   programs.openlogi.enable = true;
 
@@ -97,5 +93,26 @@
   programs.noctalia = {
     enable = true;
     package = pkgs.unstable.noctalia;
+  };
+
+  systemd.sleep.settings.Sleep = {
+    AllowSuspend = "no";
+    AllowHibernation = "no";
+    AllowSuspendThenHibernate = "no";
+    AllowHybridSleep = "no";
+  };
+
+  systemd.targets = {
+    sleep.enable = false;
+    suspend.enable = false;
+    hibernate.enable = false;
+    hybrid-sleep.enable = false;
+    suspend-then-hibernate.enable = false;
+  };
+
+  services.logind.settings.Login = {
+    HandleSuspendKey = "ignore";
+    HandleHibernateKey = "ignore";
+    IdleAction = "ignore";
   };
 }

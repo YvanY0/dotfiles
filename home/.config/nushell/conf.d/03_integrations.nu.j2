@@ -17,6 +17,11 @@ if (which direnv | is-not-empty) {
     }]
 }
 
+# Mise integration
+if (which mise | is-not-empty) {
+    mise activate nu | save -f ($nu.data-dir | path join "vendor/autoload/mise.nu")
+}
+
 # Zoxide integration
 if (which zoxide | is-not-empty) {
     zoxide init nushell --cmd j | save -f ($nu.data-dir | path join "vendor/autoload/zoxide.nu")
@@ -38,4 +43,32 @@ if (which carapace | is-not-empty) {
 # UV integration
 if (which uv | is-not-empty) {
     uv generate-shell-completion nushell | save -f ($nu.data-dir | path join "vendor/autoload/uv.nu")
+}
+
+# FZF integration
+# Nushell has no `fzf --zsh` equivalent, so provide the two pickers people
+# actually use it for: fuzzy directory change and fuzzy file insertion.
+# Note: definitions must stay at file scope, a `def` inside a block is local.
+def fcd [dir: path = "."] {
+    if (which fzf | is-empty) {
+        print "fzf is not installed"
+        return
+    }
+
+    let picked = (ls $dir | where type == dir | get name | str join (char newline) | fzf --prompt="dirlist> " --height=40% --reverse)
+    if $picked != "" {
+        cd $picked
+    }
+}
+
+def ff [dir: path = "."] {
+    if (which fzf | is-empty) {
+        print "fzf is not installed"
+        return
+    }
+
+    let picked = (ls $dir | where type == file | get name | str join (char newline) | fzf --prompt="files> " --height=40% --reverse)
+    if $picked != "" {
+        commandline edit --insert ($picked | path expand)
+    }
 }

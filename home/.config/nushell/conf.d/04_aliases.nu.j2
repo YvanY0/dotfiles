@@ -1,4 +1,4 @@
-# Gum logging aliases
+# Gum logging helpers
 def debug [...args] {
   if (which gum | is-not-empty) {
     gum log --level debug --level.foreground "{{ visual.nord.nord8 }}" ...$args
@@ -32,6 +32,12 @@ alias lla = ls -la
 alias cp = cp -i
 alias mv = mv -i
 alias rm = rm -i
+
+# Directory shortcuts
+alias ".." = cd ..
+alias "..." = cd ../..
+alias "...." = cd ../../..
+alias "....." = cd ../../../..
 
 alias cat = bat -pp
 alias vim = nvim

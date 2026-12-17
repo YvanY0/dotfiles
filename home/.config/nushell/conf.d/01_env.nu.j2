@@ -5,8 +5,8 @@ use std/util "path add"
 
 # Initialize homebrew environment (highest priority)
 path add "/opt/homebrew/bin"
-{% endif %}
 
+{% endif %}
 # Editors
 $env.EDITOR = "nvim"
 $env.VISUAL = $env.EDITOR
@@ -14,23 +14,34 @@ $env.GIT_EDITOR = $env.EDITOR
 
 # History / App configs
 $env.BITWARDENCLI_APPDATA_DIR = ($env.XDG_CONFIG_HOME | path join "bitwarden")
-$env.CLAUDE_CONFIG_DIR = ($env.XDG_CONFIG_HOME | path join "claude")
-$env.LESSHISTFILE = "-"
-$env.PYTHON_HISTORY = ($env.XDG_STATE_HOME | path join "python" "history")
-$env.TLRC_CONFIG = ($env.XDG_CONFIG_HOME | path join "tlrc" "config.toml")
 $env.INPUTRC = ($env.XDG_CONFIG_HOME | path join "readline" "inputrc")
-$env.RUFF_CACHE_DIR = ($env.XDG_CACHE_HOME | path join "ruff")
+$env.LESSHISTFILE = "-"
+$env.OPENCODE_DISABLE_FREE_MODELS = "1"
+$env.PODMAN_COMPOSE_WARNING_LOGS = "false"
+$env.PYTHON_HISTORY = ($env.XDG_STATE_HOME | path join "python" "history")
 $env.RIPGREP_CONFIG_PATH = ($env.XDG_CONFIG_HOME | path join "ripgrep" "config")
+$env.RUFF_CACHE_DIR = ($env.XDG_CACHE_HOME | path join "ruff")
+$env.TEALDEER_CONFIG_DIR = ($env.XDG_CONFIG_HOME | path join "tealdeer")
 
-# Cargo
+# Rust
 $env.CARGO_HOME = ($env.XDG_DATA_HOME | path join "cargo")
+$env.RUSTUP_HOME = ($env.XDG_DATA_HOME | path join "rustup")
+$env.RUSTUP_DIST_SERVER = "https://rsproxy.cn"
+$env.RUSTUP_UPDATE_ROOT = "https://rsproxy.cn/rustup"
+$env.CARGO_REGISTRIES_CRATES_IO_INDEX = "sparse+https://rsproxy.cn/index/"
 path add ($env.CARGO_HOME | path join "bin")
 
 # Go
 $env.GOPATH = ($env.XDG_DATA_HOME | path join "go")
 $env.GOMODCACHE = ($env.XDG_CACHE_HOME | path join "go" "mod")
+$env.GOPROXY = "https://goproxy.cn,direct"
+$env.GOSUMDB = "sum.golang.org https://goproxy.cn/sumdb/sum.golang.org"
 $env.GOENV = ($env.XDG_CONFIG_HOME | path join "go" "env")
 path add ($env.GOPATH | path join "bin")
+
+# Mise
+$env.MISE_CARGO_HOME = ($env.XDG_DATA_HOME | path join "cargo")
+$env.MISE_RUSTUP_HOME = ($env.XDG_DATA_HOME | path join "rustup")
 
 # Npm
 $env.NPM_CONFIG_USERCONFIG = ($env.XDG_CONFIG_HOME | path join "npm" "npmrc")

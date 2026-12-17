@@ -58,4 +58,40 @@ $env.config.keybindings = ($env.config.keybindings | append [
             { edit: CutToEnd }
         ]
     }
+    {
+        name: history_previous
+        modifier: control
+        keycode: char_p
+        mode: [emacs, vi_normal, vi_insert]
+        event: [
+            { send: PreviousHistory }
+        ]
+    }
+    {
+        name: history_next
+        modifier: control
+        keycode: char_n
+        mode: [emacs, vi_normal, vi_insert]
+        event: [
+            { send: NextHistory }
+        ]
+    }
+    {
+        name: history_search
+        modifier: control
+        keycode: char_r
+        mode: [emacs, vi_normal, vi_insert]
+        event: [
+            { send: SearchHistory }
+        ]
+    }
+    {
+        name: fzf_file
+        modifier: control
+        keycode: char_t
+        mode: [emacs, vi_normal, vi_insert]
+        event: [
+            { send: ExecuteHostCommand cmd: "ff" }
+        ]
+    }
 ])

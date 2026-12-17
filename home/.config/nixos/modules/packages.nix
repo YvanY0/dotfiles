@@ -76,7 +76,6 @@ in
       google-chrome
       gsettings-desktop-schemas
       gum
-      herdr
       hyperfine
       jq
       just
@@ -133,12 +132,16 @@ in
       codex
       firecracker
       ghostty
+      herdr-core
+      herdr-desktop
       jira-cli-go
       k9s
       kitty
       luciole
       mise
       opencode
+      paseo
+      paseo-desktop
       pi-coding-agent
       tack
     ])

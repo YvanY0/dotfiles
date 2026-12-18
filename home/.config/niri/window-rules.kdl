@@ -1,4 +1,19 @@
 window-rule {
+    match app-id=r#"^google-chrome$"#
+    exclude title=r#"^Picture-in-Picture$"#
+    exclude at-startup=false
+    open-on-workspace "chrome"
+    open-maximized-to-edges true
+}
+
+window-rule {
+    match app-id=r#"^Paseo$"#
+    exclude at-startup=false
+    open-on-workspace "paseo"
+    open-fullscreen true
+}
+
+window-rule {
     match app-id=r#"^google-chrome$"# title="^Picture-in-Picture$"
     open-floating true
 }

@@ -4,7 +4,12 @@ binds {
     Super+Space hotkey-overlay-title="Application launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Super+Ctrl+Q hotkey-overlay-title="Lock screen" { spawn "noctalia" "msg" "session" "lock"; }
 
-    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+    Super+T { spawn "ghostty"; }
+    Super+B { spawn "google-chrome-stable"; }
+    Super+P { spawn "paseo-desktop"; }
+    Super+E { spawn "luciole"; }
+    Super+Z { spawn "zeditor"; }
+    Super+M { spawn "magpie"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }

@@ -8,11 +8,18 @@
 {
   environment.systemPackages = with pkgs; [
     (papirus-nord.override { accent = "frostblue1"; })
-    nordzy-cursor-theme
+    graphite-cursors
+    (python3.withPackages (
+      ps: with ps; [
+        numpy
+        onnxruntime
+        pillow
+      ]
+    ))
   ];
 
   environment.sessionVariables = {
-    XCURSOR_THEME = "Nordzy-cursors";
+    XCURSOR_THEME = "graphite-dark-nord";
     XCURSOR_SIZE = "24";
   };
 
@@ -22,7 +29,7 @@
       {
         settings = {
           "org/gnome/desktop/interface" = {
-            cursor-theme = "Nordzy-cursors";
+            cursor-theme = "graphite-dark-nord";
             cursor-size = lib.gvariant.mkInt32 24;
           };
         };
@@ -75,8 +82,8 @@
       appearance.hide_logo = lib.mkDefault true;
     };
     cursorTheme = {
-      package = lib.mkDefault pkgs.nordzy-cursor-theme;
-      name = lib.mkDefault "Nordzy-cursors";
+      package = lib.mkDefault pkgs.graphite-cursors;
+      name = lib.mkDefault "graphite-dark-nord";
     };
   };
 

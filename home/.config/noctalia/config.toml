@@ -1,6 +1,7 @@
 # ── Shell ─────────────────────────────────────────────────────────────────────
 [shell]
 app_icon_color = "primary"
+avatar_path = "~/Pictures/YvanYo.jpeg"
 corner_radius_scale = 2.0
 button_borders = false
 card_borders = false
@@ -331,7 +332,11 @@ scheduled_day_brightness = 0.99
 
 # ── Misc ──────────────────────────────────────────────────────────────────────
 [plugins]
-enabled = ["noctalia/notes"]
+enabled = [
+  "noctalia/notes",
+  "noctalia/wallpaper_depth",
+  "mdj2812/mihomo-control",
+]
 
 
 [hooks]

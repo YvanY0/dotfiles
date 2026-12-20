@@ -52,8 +52,6 @@ brew "go"
 brew "gum"
 # Post-modern modal text editor
 brew "helix"
-# Agent multiplexer that lives in your terminal
-brew "herdr"
 # Command-line benchmarking tool
 brew "hyperfine"
 # Lightweight and flexible command-line JSON processor
@@ -68,6 +66,8 @@ brew "luarocks"
 brew "make"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
+# Deep clean and optimize your Mac
+brew "mole"
 # Incremental parsing library
 brew "tree-sitter"
 # Ambitious Vim-fork focused on extensibility and agility
@@ -120,8 +120,6 @@ brew "yq"
 brew "zoxide"
 # CLI for guisu dotfile manager
 brew "yvany0/tap/guisu"
-# Continuation of Clash Verge - A Clash Meta GUI based on Tauri
-cask "clash-verge-rev"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
@@ -144,6 +142,8 @@ cask "font-sarasa-gothic"
 cask "font-symbols-only-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Extensible coding agent for the terminal
+cask "grok-build"
 # File archiver
 cask "keka"
 # Model gateway for AI coding agents
@@ -152,8 +152,12 @@ cask "magpie"
 cask "motrix"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
 # IDE for orchestrating AI coding agents across terminals and worktrees
 cask "stablyai/orca/orca"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
 # Application launcher and productivity tool
 cask "tinycast"
 # Multiplayer code editor

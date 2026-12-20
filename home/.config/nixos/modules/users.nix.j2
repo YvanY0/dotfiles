@@ -3,7 +3,7 @@
 {
   users.users."{{ system.username }}" = {
     isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" "i2c" ];
+    extraGroups = [ "networkmanager" "wheel" "i2c" "rex" ];
   };
 
   security.sudo.extraRules = [{

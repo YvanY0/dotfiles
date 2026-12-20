@@ -18,6 +18,7 @@ in
 
   imports = [
     /etc/nixos/hardware-configuration.nix
+    ./modules/ai.nix
     ./modules/boot.nix
     ./modules/desktop.nix
     ./modules/ime.nix

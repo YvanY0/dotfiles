@@ -5,6 +5,7 @@ type = "fetch"
 
 [inputs.nixpkgs.nixpkgs-stable]
 url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
+type = "flake"
 frozen = true
 
 [inputs.nixpkgs.nixpkgs-unstable]
@@ -53,6 +54,13 @@ url = "github:YvanY0/guisu"
 [inputs.input.wowtype]
 url = "github:Gloridust/WowType/release"
 
-[inputs.llm-agents]
+[groups.ai]
+
+[inputs.ai.llm-agents]
 url = "github:numtide/llm-agents.nix"
 type = "flake"
+
+[inputs.ai.rex]
+url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
+type = "flake"
+follows = { "flake:nixpkgs" = "nixpkgs-stable" }

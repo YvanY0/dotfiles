@@ -10,9 +10,6 @@ let
 
   guisuSource = tackInputs.guisu;
   guisu = pkgs.callPackage "${guisuSource}/nix/package.nix" { };
-
-  llmAgentsPkgs = pkgs.unstable.extend tackInputs.llm-agents.overlays.shared-nixpkgs;
-  orca = llmAgentsPkgs.llm-agents.orca;
 in
 {
   programs.clash-verge = {
@@ -103,7 +100,6 @@ in
       python3
       rbw
       ripgrep
-      rtk
       rustup
       sheldon
       sshpass
@@ -127,27 +123,18 @@ in
     ])
     ++ (with pkgs.unstable; [
       clashtui
-      claude-code
       cloud-hypervisor
-      codex
       firecracker
       ghostty
-      herdr-core
-      herdr-desktop
       jira-cli-go
       k9s
       kitty
       luciole
       mise
-      opencode
-      paseo
-      paseo-desktop
-      pi-coding-agent
       tack
     ])
     ++ [
       guisu
-      orca
     ];
 
   environment.extraOutputsToInstall = [ "dev" ];

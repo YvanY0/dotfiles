@@ -21,6 +21,7 @@ in
     ./modules/ai.nix
     ./modules/boot.nix
     ./modules/desktop.nix
+    ./modules/fonts.nix
     ./modules/ime.nix
     ./modules/k3s.nix
     ./modules/locale.nix

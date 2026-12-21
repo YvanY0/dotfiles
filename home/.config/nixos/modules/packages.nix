@@ -28,17 +28,6 @@ in
     openFirewall = true;
   };
 
-  fonts.packages = with pkgs; [
-    font-awesome
-    inter
-    lxgw-wenkai
-    maple-mono.NF-CN
-    monaspace
-    nerd-fonts.im-writing
-    nerd-fonts.symbols-only
-    sarasa-gothic
-  ];
-
   environment.systemPackages =
     (with pkgs; [
       age

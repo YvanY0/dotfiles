@@ -4,7 +4,7 @@ binds {
     Super+Space hotkey-overlay-title="Application launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Super+Ctrl+Q hotkey-overlay-title="Lock screen" { spawn "noctalia" "msg" "session" "lock"; }
 
-    Super+T { spawn "ghostty"; }
+    Super+G { spawn "ghostty"; }
     Super+B { spawn "google-chrome-stable"; }
     Super+P { spawn "paseo-desktop"; }
     Super+E { spawn "luciole"; }

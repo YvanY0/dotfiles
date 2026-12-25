@@ -1,4 +1,15 @@
 {
+  boot.plymouth = {
+    enable = true;
+    theme = "bgrt";
+  };
+
+  boot.kernelParams = [
+    "quiet"
+    "splash"
+    "loglevel=3"
+  ];
+
   boot.loader.systemd-boot = {
     enable = true;
     configurationLimit = 10;

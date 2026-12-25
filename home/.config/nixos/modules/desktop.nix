@@ -109,14 +109,6 @@
     AllowHybridSleep = "no";
   };
 
-  systemd.targets = {
-    sleep.enable = false;
-    suspend.enable = false;
-    hibernate.enable = false;
-    hybrid-sleep.enable = false;
-    suspend-then-hibernate.enable = false;
-  };
-
   services.logind.settings.Login = {
     HandleSuspendKey = "ignore";
     HandleHibernateKey = "ignore";

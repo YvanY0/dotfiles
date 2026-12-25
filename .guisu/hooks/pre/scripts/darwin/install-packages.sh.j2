@@ -1,5 +1,5 @@
 #!/bin/bash
-# brewfile-hash: {{ include(".config/homebrew/Brewfile") | blake3sum }}
+# brewfile-hash: {{ fileHash(".config/homebrew/Brewfile") }
 set -euo pipefail
 
 gum spin --spinner points --spinner.foreground "{{ visual.nord.nord9 }}" --title.foreground "{{ visual.nord.nord4 }}" --show-error --title "Installing/updating Homebrew packages" -- \

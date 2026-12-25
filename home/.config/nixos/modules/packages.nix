@@ -126,8 +126,6 @@ in
       guisu
     ];
 
-  environment.extraOutputsToInstall = [ "dev" ];
-
   environment.variables.PKG_CONFIG_PATH = lib.makeSearchPath "lib/pkgconfig" [
     pkgs.openssl.dev
   ];

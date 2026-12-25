@@ -4,8 +4,12 @@
   nixpkgs.config.allowUnfree = true;
 
   nix.settings = {
+    experimental-features = [ "nix-command" ];
+    trusted-users = [ "@wheel" ];
+    auto-optimise-store = true;
     substituters = lib.mkForce [
       "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
+      "https://cache.nixos.org"
     ];
   };
 
@@ -18,6 +22,7 @@
   };
 
   nix.nixPath = [
+    "nixpkgs=${pkgs.path}"
     "nixos-config=${toString ../configuration.nix}"
     "nixos-system=${toString ../system.nix}"
   ];
@@ -32,6 +37,4 @@
       zlib
     ];
   };
-
-  programs.bash.shellAliases.nixos-rebuild = "nixos-rebuild -f ${toString ../system.nix}";
 }
